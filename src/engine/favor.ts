@@ -84,6 +84,10 @@ export function unleashUltimate(state: CombatState, godId: GodId): CombatState {
       break;
   }
 
+  // Apply secondary effects
+  if (effect.blockValue) newState.playerBlock += effect.blockValue;
+  if (effect.healValue) newState.playerHp = Math.min(newState.playerMaxHp, newState.playerHp + effect.healValue);
+
   const unleashed = new Set(newState.unleashedGods);
   unleashed.add(godId);
   newState.unleashedGods = unleashed;

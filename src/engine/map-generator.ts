@@ -1,6 +1,6 @@
 import type { MapNode, NodeType } from '../types';
 
-export function generateActMap(act: 1 | 2 | 3, seed: number): MapNode[] {
+export function generateActMap(act: number, seed: number): MapNode[] {
   let s = seed + act * 1000;
   const rand = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 

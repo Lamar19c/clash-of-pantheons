@@ -18,7 +18,7 @@ function showCardDetail(card: CardInstance, x: number, y: number): void {
   const def = getCardDef(card.definitionId);
   if (!def) return;
 
-  const cost = card.upgraded ? Math.max(0, def.cost - 1) : def.cost;
+  const cost = card.upgraded ? (def.upgrade.cost ?? Math.max(0, def.cost - 1)) : def.cost;
   const upgradeDef = card.upgraded ? null : def.upgrade;
   const rarityColor = def.rarity === 'rare' ? 'var(--gold-bright)' : def.rarity === 'uncommon' ? 'var(--blue)' : 'var(--text-dim)';
 
@@ -35,6 +35,7 @@ function showCardDetail(card: CardInstance, x: number, y: number): void {
       ${def.damage ? `<span class="cdp-stat damage">⚔️ ${card.upgraded ? (def.upgrade.damage ?? def.damage) : def.damage}</span>` : ''}
       ${def.block ? `<span class="cdp-stat block">🛡️ ${card.upgraded ? (def.upgrade.block ?? def.block) : def.block}</span>` : ''}
       ${def.draw ? `<span class="cdp-stat draw">📤 ${card.upgraded ? (def.upgrade.draw ?? def.draw) : def.draw}</span>` : ''}
+      ${def.heal ? `<span class="cdp-stat heal">💚 ${card.upgraded ? (def.upgrade.heal ?? def.heal) : def.heal}</span>` : ''}
     </div>
     <div class="cdp-desc">${def.description.zh}</div>
     ${def.combo ? `
@@ -55,6 +56,7 @@ function showCardDetail(card: CardInstance, x: number, y: number): void {
           ${upgradeDef.damage ? `⚔️ ${upgradeDef.damage} ` : ''}
           ${upgradeDef.block ? `🛡️ ${upgradeDef.block} ` : ''}
           ${upgradeDef.draw ? `📤 ${upgradeDef.draw} ` : ''}
+          ${upgradeDef.heal ? `💚 ${upgradeDef.heal} ` : ''}
           ${upgradeDef.cost !== undefined ? `⚡${upgradeDef.cost}` : ''}
         </div>
       </div>` : ''}
@@ -62,7 +64,7 @@ function showCardDetail(card: CardInstance, x: number, y: number): void {
   `;
 
   // Position near card but keep on screen
-  const pw = 280; const ph = 320;
+  const pw = 310; const ph = 340;
   let px = x - pw / 2;
   let py = y - ph - 16;
   if (px < 8) px = 8;
@@ -83,7 +85,7 @@ export function createCardElement(
   const def = getCardDef(card.definitionId);
   if (!def) { const el = document.createElement('div'); el.textContent = '???'; return el; }
 
-  const cost = card.upgraded ? Math.max(0, def.cost - 1) : def.cost;
+  const cost = card.upgraded ? (def.upgrade.cost ?? Math.max(0, def.cost - 1)) : def.cost;
   const size = mini ? 'width:90px;min-height:130px;' : '';
 
   const el = document.createElement('div');
@@ -94,6 +96,7 @@ export function createCardElement(
   const dmgHtml = def.damage ? `<span class="card-num-damage">⚔${card.upgraded ? def.upgrade.damage ?? def.damage : def.damage}</span>` : '';
   const blkHtml = def.block ? `<span class="card-num-block">🛡${card.upgraded ? def.upgrade.block ?? def.block : def.block}</span>` : '';
   const drawHtml = def.draw ? `<span class="card-num-draw">📤${card.upgraded ? (def.upgrade.draw ?? def.draw) : def.draw}</span>` : '';
+  const healHtml = def.heal ? `<span class="card-num-heal">💚${card.upgraded ? (def.upgrade.heal ?? def.heal) : def.heal}</span>` : '';
 
   el.innerHTML = `
     <div class="card-art-area">${TYPE_ICONS[def.type] || '❓'}</div>
@@ -101,7 +104,7 @@ export function createCardElement(
     <div class="card-cost-badge">${cost}</div>
     <div class="card-name">${card.upgraded ? '⭐' : ''}${def.name.zh}</div>
     <div class="card-type-badge ${def.type}">${TYPE_LABELS[def.type] || def.type}</div>
-    ${(dmgHtml || blkHtml || drawHtml) ? `<div class="card-numbers">${dmgHtml}${blkHtml}${drawHtml}</div>` : ''}
+    ${(dmgHtml || blkHtml || drawHtml || healHtml) ? `<div class="card-numbers">${dmgHtml}${blkHtml}${drawHtml}${healHtml}</div>` : ''}
     <div class="card-flavor">${def.flavor.zh}</div>`;
 
   // Click handler

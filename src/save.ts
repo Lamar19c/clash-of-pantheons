@@ -36,16 +36,20 @@ export function saveMeta(meta: MetaState): void {
 export function loadMeta(): MetaState {
   const data = localStorage.getItem(META_KEY);
   if (!data) return createDefaultMeta();
-  return JSON.parse(data, (key, value) => {
+  const parsed = JSON.parse(data, (key, value) => {
     if (value?.__type === 'Map') return new Map(value.entries);
     return value;
   });
+  // Merge with defaults so new fields are never undefined
+  const defaults = createDefaultMeta();
+  return { ...defaults, ...parsed, settings: { ...defaults.settings, ...(parsed.settings || {}) } };
 }
 
 export function createDefaultMeta(): MetaState {
   return {
     ambrosia: 0, unlockedHeroes: ['zeus'], unlockedCards: [], unlockedRelics: [],
-    highestAscension: { zeus: 0, wukong: 0 }, runHistory: [],
+    highestAscension: { zeus: 0, wukong: 0, cthulhu: 0, sigurd: 0, heracles: 0, loki: 0, zhang_daoling: 0, xuanzang: 0, freyr: 0, medea: 0, ra: 0 }, runHistory: [],
     settings: { language: 'en', soundEnabled: true, screenShake: true },
+    achievements: [], achievementsNew: [], upgrades: {},
   };
 }

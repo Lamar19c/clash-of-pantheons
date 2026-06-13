@@ -26,6 +26,6 @@ export function getCardsByHero(heroId: string): CardDefinition[] {
 export function getGodsForHero(heroId: string): GodDefinition[] {
   return ALL_GODS.filter(g => g.hero === heroId || g.hero === 'neutral');
 }
-export function getEnemiesByAct(act: 1 | 2 | 3): EnemyDefinition[] {
+export function getEnemiesByAct(act: number): EnemyDefinition[] {
   return ALL_ENEMIES.filter(e => e.act === act);
 }

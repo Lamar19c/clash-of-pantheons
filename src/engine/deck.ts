@@ -94,15 +94,15 @@ export function removeCardFromDeck(
   return deck.filter(c => c.uuid !== cardUuid);
 }
 
-export function getEffectiveDamage(baseDamage: number, upgraded: boolean, strengthAmount: number, isWeakened: boolean): number {
-  let dmg = upgraded ? Math.floor(baseDamage * 1.5) : baseDamage;
+export function getEffectiveDamage(baseDamage: number, strengthAmount: number, isWeakened: boolean): number {
+  let dmg = baseDamage;
   dmg += strengthAmount;
   if (isWeakened) dmg = Math.floor(dmg * 0.75);
   return Math.max(0, dmg);
 }
 
-export function getEffectiveBlock(baseBlock: number, upgraded: boolean, dexterityAmount: number): number {
-  let blk = upgraded ? Math.floor(baseBlock * 1.5) : baseBlock;
+export function getEffectiveBlock(baseBlock: number, dexterityAmount: number): number {
+  let blk = baseBlock;
   blk += dexterityAmount;
   return Math.max(0, blk);
 }

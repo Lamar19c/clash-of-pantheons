@@ -1,7 +1,7 @@
 // ── Card Types ──
 export type CardType = 'attack' | 'skill' | 'power' | 'curse';
 export type CardRarity = 'common' | 'uncommon' | 'rare';
-export type HeroId = 'zeus' | 'wukong';
+export type HeroId = 'zeus' | 'wukong' | 'cthulhu' | 'sigurd' | 'heracles' | 'loki' | 'zhang_daoling' | 'xuanzang' | 'freyr' | 'medea' | 'ra';
 
 export interface LocalizedString {
   en: string;
@@ -27,6 +27,7 @@ export interface CardDefinition {
   damage?: number;
   block?: number;
   draw?: number;
+  heal?: number;
   energyGain?: number;
   nextTurnEnergy?: number;
   hpLoss?: number;
@@ -45,7 +46,7 @@ export interface CardInstance {
 }
 
 // ── God / Divine Favor Types ──
-export type GodId = 'ares' | 'athena' | 'apollo' | 'thor' | 'odin' | 'freyja' | 'nezha' | 'guanyin' | 'longwang';
+export type GodId = 'ares' | 'athena' | 'apollo' | 'thor' | 'odin' | 'freyja' | 'nezha' | 'guanyin' | 'longwang' | 'cthulhu_god' | 'azathoth' | 'nyarlathotep' | 'hel' | 'fenrir_god' | 'jormungandr_god' | 'nike' | 'hephaestus' | 'hermes' | 'yuanshi' | 'taishang' | 'xiwangmu' | 'dizang' | 'mile' | 'weituo' | 'baldr' | 'tyr' | 'heimdallr' | 'hecate' | 'nyx' | 'circe' | 'ra_god' | 'anubis' | 'isis';
 
 export interface GodDefinition {
   id: GodId;
@@ -65,6 +66,8 @@ export interface UltimateEffect {
   value?: number;
   statusToApply?: StatusType;
   statusAmount?: number;
+  blockValue?: number; // secondary block grant
+  healValue?: number; // secondary heal
 }
 
 // ── Relic Types ──
@@ -121,7 +124,7 @@ export interface EnemyDefinition {
   patterns: EnemyPattern[];
   isBoss: boolean;
   isElite: boolean;
-  act: 1 | 2 | 3;
+  act: number;
   phases?: BossPhase[]; // boss phase transitions
   onKillEffect?: { type: 'explode' | 'buff_allies' | 'heal_allies'; value?: number };
 }
@@ -147,6 +150,14 @@ export interface StatusInstance {
 }
 
 // ── Hero Types ──
+export type HeroPassiveType = 'bonus_damage' | 'free_skill_every_3' | 'start_strength_hp_cost' | 'elite_boss_damage' | 'regen_per_turn' | 'skill_discount' | 'block_heal' | 'low_hp_dex' | 'extra_draw' | 'vampire_heal' | 'half_hp_loss';
+
+export interface HeroPassive {
+  type: HeroPassiveType;
+  value?: number;
+  description: LocalizedString;
+}
+
 export interface HeroDefinition {
   id: HeroId;
   name: LocalizedString;
@@ -156,6 +167,7 @@ export interface HeroDefinition {
   unlockedByDefault: boolean;
   unlockCost: number;
   description: LocalizedString;
+  passive: HeroPassive;
 }
 
 // ── Run / Adventure Types ──
@@ -164,7 +176,7 @@ export type NodeType = 'combat' | 'elite' | 'shop' | 'rest' | 'mystery' | 'boss'
 export interface MapNode {
   id: string;
   type: NodeType;
-  act: 1 | 2 | 3;
+  act: number;
   x: number;
   y: number;
   enemyId?: string;
@@ -179,7 +191,7 @@ export interface RunState {
   deck: CardInstance[];
   relics: string[];
   favorHistory: Map<GodId, number>;
-  currentAct: 1 | 2 | 3;
+  currentAct: number;
   currentNodeId: string;
   mapNodes: MapNode[];
   ascensionLevel: number;
@@ -187,7 +199,7 @@ export interface RunState {
 }
 
 // ── Act Modifier Types ──
-export type ActModifier = 'olympus_presence' | 'ragnarok_approaches' | 'celestial_judgment';
+export type ActModifier = 'olympus_presence' | 'ragnarok_approaches' | 'celestial_judgment' | 'madness_rising' | 'warriors_honor' | 'dao_balance' | 'nirvana_peace' | 'underworld_chill' | 'asgard_glory' | 'pantheon_apotheosis';
 
 // ── Divine Intervention Types ──
 export interface DivineIntervention {
@@ -224,9 +236,19 @@ export interface CombatState {
   interventionThisCombat: boolean;
   bossPhasesTriggered: number;
   pendingEnergy: number; // energy gained for next turn
+  heroPassive: HeroPassive | null;
+  skillsPlayedThisCombat: number; // for Wukong passive tracking
 }
 
 // ── Meta Types ──
+export interface AchievementDef {
+  id: string;
+  name: LocalizedString;
+  description: LocalizedString;
+  icon: string;
+  category: 'combat' | 'collection' | 'progression' | 'hero' | 'challenge';
+}
+
 export interface MetaState {
   ambrosia: number;
   unlockedHeroes: HeroId[];
@@ -235,6 +257,9 @@ export interface MetaState {
   highestAscension: Record<HeroId, number>;
   runHistory: RunHistoryEntry[];
   settings: GameSettings;
+  achievements: string[];
+  achievementsNew: string[]; // unviewed achievements for notification
+  upgrades: Record<string, number>; // meta-progression upgrade levels
 }
 
 export interface RunHistoryEntry {

@@ -84,9 +84,9 @@ export const ALL_CARDS: CardDefinition[] = [
     flavor: { en: 'A strike from everywhere.', zh: '无处不在的一击。' },
   },
   {
-    id: 'immortal_peach', name: { en: 'Immortal Peach', zh: '仙桃' }, type: 'skill', cost: 1,
+    id: 'immortal_peach', name: { en: 'Immortal Peach', zh: '仙桃' }, type: 'skill', cost: 1, heal: 8, block: 5,
     description: { en: 'Heal 8 HP. Gain 5 Block.', zh: '回复8点生命。获得5点格挡。' },
-    rarity: 'uncommon', hero: 'wukong', upgrade: { block: 7 },
+    rarity: 'uncommon', hero: 'wukong', upgrade: { block: 7, heal: 10 },
     flavor: { en: 'Stolen from the celestial garden.', zh: '从蟠桃园偷来的。' },
   },
   {
@@ -98,9 +98,9 @@ export const ALL_CARDS: CardDefinition[] = [
 
   // ── Neutral Cards ──
   {
-    id: 'ambrosia_drop', name: { en: 'Ambrosia Drop', zh: '神露滴' }, type: 'skill', cost: 1, block: 6,
+    id: 'ambrosia_drop', name: { en: 'Ambrosia Drop', zh: '神露滴' }, type: 'skill', cost: 1, block: 6, heal: 3,
     description: { en: 'Gain 6 Block. Heal 3 HP.', zh: '获得6点格挡，回复3点生命。' },
-    rarity: 'uncommon', hero: 'neutral', upgrade: { block: 9 },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { block: 9, heal: 5 },
     flavor: { en: 'Food of the gods.', zh: '众神之食。' },
   },
   {
@@ -193,9 +193,9 @@ export const ALL_CARDS: CardDefinition[] = [
     upgrade: { damage: 10, block: 5 }, flavor: { en: 'Flipping through the air.', zh: '空中翻腾。' },
   },
   {
-    id: 'peach_garden', name: { en: 'Peach Garden', zh: '蟠桃园' }, type: 'skill', cost: 1,
+    id: 'peach_garden', name: { en: 'Peach Garden', zh: '蟠桃园' }, type: 'skill', cost: 1, heal: 10,
     description: { en: 'Heal 10 HP. Exhaust.', zh: '回复10点生命。消耗。' }, rarity: 'uncommon', hero: 'wukong',
-    upgrade: { cost: 0 }, flavor: { en: 'Stolen from the celestial garden.', zh: '偷自蟠桃园。' },
+    upgrade: { cost: 0, heal: 14 }, flavor: { en: 'Stolen from the celestial garden.', zh: '偷自蟠桃园。' },
   },
   {
     id: 'monkey_king_rage', name: { en: 'Monkey King Rage', zh: '大圣之怒' }, type: 'attack', cost: 3, damage: 24,
@@ -357,5 +357,126 @@ export const ALL_CARDS: CardDefinition[] = [
     description: { en: 'Gain 1 Energy. Apply 1 Vulnerable to an enemy.', zh: '获得1点能量。对敌人施加1层易伤。' },
     rarity: 'common', hero: 'wukong', upgrade: { cost: 0 },
     flavor: { en: 'Outsmart your foes.', zh: '智取敌人。' },
+  },
+  // ═══════════ New Cards for Expanded Heroes ═══════════
+  {
+    id: 'soul_drain', name: { en: 'Soul Drain', zh: '灵魂吸取' }, type: 'attack', damage: 8, heal: 4, cost: 1,
+    description: { en: 'Deal 8 damage. Heal 4 HP.', zh: '造成8点伤害，回复4点生命。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { damage: 11, heal: 6 },
+    flavor: { en: 'The void feeds on life.', zh: '虚空以生命为食。' },
+  },
+  {
+    id: 'void_gaze', name: { en: 'Void Gaze', zh: '虚空凝视' }, type: 'skill', block: 8, draw: 2, cost: 1,
+    description: { en: 'Gain 8 Block. Draw 2 cards.', zh: '获得8点格挡，抽2张牌。' },
+    rarity: 'common', hero: 'neutral', upgrade: { block: 11, draw: 3 },
+    flavor: { en: 'Peer into the abyss.', zh: '凝视深渊。' },
+  },
+  {
+    id: 'eldritch_sigil', name: { en: 'Eldritch Sigil', zh: '异界符文' }, type: 'power', cost: 2,
+    description: { en: 'At the start of each turn, gain 2 Strength.', zh: '每回合开始时，获得2点力量。' },
+    rarity: 'rare', hero: 'neutral', upgrade: { cost: 1 },
+    flavor: { en: 'An ancient symbol of power.', zh: '古老的权力之符。' },
+  },
+  {
+    id: 'heroic_resolve', name: { en: 'Heroic Resolve', zh: '英雄气概' }, type: 'skill', block: 12, cost: 2,
+    description: { en: 'Gain 12 Block. If HP < 50%, gain 20 Block instead.', zh: '获得12点格挡。若生命低于50%，改为获得20点格挡。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { block: 16 },
+    flavor: { en: 'True heroes never falter.', zh: '真正的英雄从不退缩。' },
+  },
+  {
+    id: 'olympian_fury', name: { en: 'Olympian Fury', zh: '奥林匹斯之怒' }, type: 'attack', damage: 18, cost: 2,
+    description: { en: 'Deal 18 damage. Gain 1 Strength.', zh: '造成18点伤害，获得1点力量。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { damage: 24 },
+    flavor: { en: 'The fury of the gods.', zh: '众神的愤怒。' },
+  },
+  {
+    id: 'shadow_step', name: { en: 'Shadow Step', zh: '暗影步' }, type: 'skill', block: 6, draw: 1, cost: 1,
+    description: { en: 'Gain 6 Block. Draw 1 card. Next card costs 0.', zh: '获得6点格挡，抽1张牌。下一张牌费用为0。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { block: 9, draw: 2 },
+    flavor: { en: 'Vanish into the shadows.', zh: '消失在暗影中。' },
+  },
+  {
+    id: 'chaos_rift', name: { en: 'Chaos Rift', zh: '混沌裂隙' }, type: 'power', cost: 1,
+    description: { en: 'Each turn, random enemy loses 3 HP.', zh: '每回合，随机敌人失去3点生命。' },
+    rarity: 'rare', hero: 'neutral', upgrade: { cost: 0 },
+    flavor: { en: 'Reality unravels.', zh: '现实在崩塌。' },
+  },
+  {
+    id: 'heavenly_ward', name: { en: 'Heavenly Ward', zh: '天师护符' }, type: 'skill', block: 10, cost: 1,
+    description: { en: 'Gain 10 Block. Remove 1 debuff.', zh: '获得10点格挡，移除1个负面效果。' },
+    rarity: 'common', hero: 'neutral', upgrade: { block: 14 },
+    flavor: { en: 'Wards off evil spirits.', zh: '驱邪避凶。' },
+  },
+  {
+    id: 'talisman_burn', name: { en: 'Talisman Burn', zh: '符箓焚烧' }, type: 'attack', damage: 14, cost: 2,
+    description: { en: 'Deal 14 damage. Apply 2 Vulnerable.', zh: '造成14点伤害，施加2层易伤。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { damage: 18 },
+    flavor: { en: 'Burn the talisman, release the power.', zh: '焚符请神，灵力释放。' },
+  },
+  {
+    id: 'dao_harmony', name: { en: 'Dao Harmony', zh: '道法自然' }, type: 'power', cost: 1,
+    description: { en: 'At the start of each turn, gain 1 Energy if you have no debuffs.', zh: '每回合开始时，若没有负面效果，获得1点能量。' },
+    rarity: 'rare', hero: 'neutral', upgrade: { cost: 0 },
+    flavor: { en: 'Flow with the Dao.', zh: '道法自然，无为而治。' },
+  },
+  {
+    id: 'healing_light', name: { en: 'Healing Light', zh: '佛光普照' }, type: 'skill', heal: 8, block: 4, cost: 1,
+    description: { en: 'Heal 8 HP. Gain 4 Block.', zh: '回复8点生命，获得4点格挡。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { heal: 12, block: 6 },
+    flavor: { en: 'The Buddha\'s light heals all.', zh: '佛光普照，疗愈一切。' },
+  },
+  {
+    id: 'sutra_chant', name: { en: 'Sutra Chant', zh: '诵经' }, type: 'skill', draw: 2, cost: 1,
+    description: { en: 'Draw 2 cards. Reduce their cost by 1.', zh: '抽2张牌，其费用减少1点。' },
+    rarity: 'common', hero: 'neutral', upgrade: { draw: 3 },
+    flavor: { en: 'The scriptures bring clarity.', zh: '经文带来清明。' },
+  },
+  {
+    id: 'fertility_aura', name: { en: 'Fertility Aura', zh: '丰饶光环' }, type: 'power', cost: 2,
+    description: { en: 'At the start of each turn, heal 3 HP.', zh: '每回合开始时，回复3点生命。' },
+    rarity: 'rare', hero: 'neutral', upgrade: { heal: 5 },
+    flavor: { en: 'Life flourishes around you.', zh: '生命在你周围繁茂。' },
+  },
+  {
+    id: 'summer_blade', name: { en: 'Summer Blade', zh: '盛夏之刃' }, type: 'attack', damage: 12, cost: 1,
+    description: { en: 'Deal 12 damage. If enemy has debuff, deal 18 instead.', zh: '造成12点伤害。若敌人有负面效果，改为18点伤害。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { damage: 16 },
+    flavor: { en: 'The sun\'s warmth becomes a weapon.', zh: '太阳的温暖化身为剑。' },
+  },
+  {
+    id: 'curse_of_pain', name: { en: 'Curse of Pain', zh: '痛苦诅咒' }, type: 'attack', damage: 6, cost: 1,
+    description: { en: 'Deal 6 damage. Apply 3 Poison.', zh: '造成6点伤害，施加3层中毒。' },
+    rarity: 'common', hero: 'neutral', upgrade: { damage: 9 },
+    flavor: { en: 'A gift wrapped in agony.', zh: '以痛苦包裹的礼物。' },
+  },
+  {
+    id: 'dark_sacrifice', name: { en: 'Dark Sacrifice', zh: '暗黑献祭' }, type: 'skill', hpLoss: 5, energyGain: 3, cost: 0,
+    description: { en: 'Lose 5 HP. Gain 3 Energy. Exhaust.', zh: '失去5点生命，获得3点能量。消耗。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { energyGain: 4 },
+    flavor: { en: 'Blood for power.', zh: '以血换力。' },
+  },
+  {
+    id: 'solar_blessing', name: { en: 'Solar Blessing', zh: '日轮祝福' }, type: 'skill', damage: 10, heal: 4, cost: 1,
+    description: { en: 'Deal 10 damage. Heal 4 HP.', zh: '造成10点伤害，回复4点生命。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { damage: 14, heal: 6 },
+    flavor: { en: 'The sun grants its power to the worthy.', zh: '太阳将力量赐予值得的人。' },
+  },
+  {
+    id: 'witchs_brew', name: { en: "Witch's Brew", zh: '魔女之药' }, type: 'skill', heal: 6, block: 6, cost: 1,
+    description: { en: 'Heal 6 HP. Gain 6 Block.', zh: '回复6点生命，获得6点格挡。' },
+    rarity: 'common', hero: 'neutral', upgrade: { heal: 9, block: 9 },
+    flavor: { en: 'A bubbling cauldron of restoration.', zh: '一锅咕噜冒泡的恢复药剂。' },
+  },
+  {
+    id: 'divine_shield', name: { en: 'Divine Shield', zh: '神圣护盾' }, type: 'skill', block: 10, cost: 1,
+    description: { en: 'Gain 10 Block. Draw 1 card.', zh: '获得10点格挡，抽1张牌。' },
+    rarity: 'common', hero: 'neutral', upgrade: { block: 14, draw: 2 },
+    flavor: { en: 'A shield forged by the gods.', zh: '众神锻造的盾牌。' },
+  },
+  {
+    id: 'thunder_strike', name: { en: 'Thunder Strike', zh: '雷霆一击' }, type: 'attack', damage: 14, cost: 2,
+    description: { en: 'Deal 14 damage. Apply 1 Vulnerable.', zh: '造成14点伤害，施加1层易伤。' },
+    rarity: 'common', hero: 'neutral', upgrade: { damage: 19 },
+    flavor: { en: 'The thunder answers your call.', zh: '雷霆回应你的召唤。' },
   },
 ];

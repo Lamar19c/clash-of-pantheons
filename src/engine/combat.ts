@@ -22,13 +22,26 @@ export function setDataLookups(
 }
 
 /** Get the act modifier for current act */
-function getActModifier(act: 1 | 2 | 3): ActModifier | null {
-  switch (act) { case 1: return 'olympus_presence'; case 2: return 'ragnarok_approaches'; case 3: return 'celestial_judgment'; }
+function getActModifier(act: number): ActModifier | null {
+  switch (act) {
+    case 1: return 'olympus_presence';
+    case 2: return 'ragnarok_approaches';
+    case 3: return 'celestial_judgment';
+    case 4: return 'madness_rising';     // Cthulhu: +1 Strength to all
+    case 5: return 'warriors_honor';     // Valhalla: +2 Strength at start
+    case 6: return 'dao_balance';        // Kunlun: heal 3 each turn
+    case 7: return 'nirvana_peace';      // Pure Land: +1 Dexterity
+    case 8: return 'underworld_chill';   // Tartarus: enemies start with Weak
+    case 9: return 'asgard_glory';       // Asgard: start with 2 extra energy
+    case 10: return 'pantheon_apotheosis'; // Final: all buffs
+    default: return null;
+  }
 }
 
 export function initCombat(
   heroDef: HeroDefinition, deck: CardInstance[], enemies: EnemyDefinition[],
-  activeGods: GodId[], _ascensionLevel: number, act: 1 | 2 | 3 = 1,
+  activeGods: GodId[], _ascensionLevel: number, act: number = 1,
+  startingHp?: number,
 ): CombatState {
   const shuffled = [...deck].sort(() => Math.random() - 0.5);
   const result = drawCards(shuffled, [], [], 5);
@@ -43,15 +56,29 @@ export function initCombat(
   // Act modifier: Olympus Presence — first card each combat costs 0
   const modifier = getActModifier(act);
 
+  const maxHp = heroDef.maxHp;
+  const hp = startingHp ?? maxHp;
+
+  // Apply starting passives
+  let startHp = hp;
+  let startStatuses: import('../types').StatusInstance[] = [];
+  const passive = heroDef.passive;
+
+  if (passive?.type === 'start_strength_hp_cost') {
+    startStatuses.push({ type: 'strength', amount: passive.value ?? 1 });
+    startHp = Math.max(1, startHp - 3);
+  }
+
   return {
-    playerHp: heroDef.maxHp, playerMaxHp: heroDef.maxHp, playerBlock: 0,
+    playerHp: startHp, playerMaxHp: maxHp, playerBlock: 0,
     energy: 4, maxEnergy: 4,
     drawPile: result.drawPile, hand: result.hand, discardPile: result.discardPile, exhaustPile: [],
     enemies: enemyInstances, activeGods, favorMeters, unleashedGods: new Set(),
-    playerStatuses: [], turnNumber: 1, isPlayerTurn: true,
+    playerStatuses: startStatuses, turnNumber: 1, isPlayerTurn: true,
     cardsPlayedThisTurn: [], turnHistory: [], damageDealtThisTurn: 0,
     actModifier: modifier, lastInterventionTurn: 0, interventionThisCombat: false,
     bossPhasesTriggered: 0, pendingEnergy: 0,
+    heroPassive: passive, skillsPlayedThisCombat: 0,
   };
 }
 
@@ -100,10 +127,19 @@ export function playCard(
   const def = _cardLookup(card.definitionId);
   if (!def) return { state, comboTriggered: false, comboMessage: null };
 
-  let cost = card.upgraded ? Math.max(0, def.cost - 1) : def.cost;
+  let cost = card.upgraded ? (def.upgrade.cost ?? Math.max(0, def.cost - 1)) : def.cost;
   // Act modifier: first card each combat costs 0 (Olympus)
   if (state.actModifier === 'olympus_presence' && state.cardsPlayedThisTurn.length === 0 && state.turnHistory.flat().length === 0) {
     cost = 0;
+  }
+  // Wukong passive: every Nth skill costs 0
+  if (state.heroPassive?.type === 'free_skill_every_3' && def.type === 'skill') {
+    const n = state.heroPassive.value ?? 3;
+    if ((state.skillsPlayedThisCombat + 1) % n === 0) cost = 0;
+  }
+  // Loki passive: 50% chance skills cost 1 less
+  if (state.heroPassive?.type === 'skill_discount' && def.type === 'skill' && cost > 0) {
+    if (Math.random() * 100 < (state.heroPassive.value ?? 50)) cost = Math.max(0, cost - 1);
   }
   if (state.energy < cost) return { state, comboTriggered: false, comboMessage: null };
 
@@ -130,8 +166,16 @@ export function playCard(
     comboMessage = def.combo.extraDescription.zh;
   }
 
-  if (def.damage) {
-    let dmg = getEffectiveDamage(def.damage, card.upgraded, strengthBonus, isWeakened);
+  const effectiveDamage = card.upgraded ? (def.upgrade.damage ?? def.damage) : def.damage;
+  if (effectiveDamage) {
+    let dmg = getEffectiveDamage(effectiveDamage, strengthBonus, isWeakened);
+    // Zeus passive: +bonus damage on attacks
+    if (def.damage && state.heroPassive?.type === 'bonus_damage') dmg += (state.heroPassive.value ?? 2);
+    // Sigurd passive: +bonus vs elites/bosses
+    if (def.damage && state.heroPassive?.type === 'elite_boss_damage') {
+      const hasEliteOrBoss = state.enemies.some(e => { const ed = _enemyLookup(e.definitionId); return ed?.isElite || ed?.isBoss; });
+      if (hasEliteOrBoss) dmg += (state.heroPassive.value ?? 3);
+    }
     // Combo bonus damage
     if (comboTriggered && def.combo?.bonusDamage) dmg += def.combo.bonusDamage;
     // Act modifier: Ragnarok — all damage +25%
@@ -156,33 +200,59 @@ export function playCard(
     }
   }
 
-  if (def.block) {
-    const dex = getBlockModifier(newState.playerStatuses);
-    let blk = getEffectiveBlock(def.block, card.upgraded, dex);
-    if (comboTriggered && def.combo?.bonusBlock) blk += def.combo.bonusBlock;
-    newState.playerBlock += blk;
+  const effectiveHeal = card.upgraded ? (def.upgrade.heal ?? def.heal) : def.heal;
+  if (effectiveHeal) {
+    newState.playerHp = Math.min(newState.playerMaxHp, newState.playerHp + effectiveHeal);
   }
 
-  if (def.draw) {
+  const effectiveBlock = card.upgraded ? (def.upgrade.block ?? def.block) : def.block;
+  if (effectiveBlock) {
+    const dex = getBlockModifier(newState.playerStatuses);
+    // Xuanzang passive: +dex when HP < 50%
+    const passiveDex = (newState.heroPassive?.type === 'low_hp_dex' && newState.playerHp < newState.playerMaxHp * 0.5) ? (newState.heroPassive.value ?? 2) : 0;
+    let blk = getEffectiveBlock(effectiveBlock, dex + passiveDex);
+    if (comboTriggered && def.combo?.bonusBlock) blk += def.combo.bonusBlock;
+    newState.playerBlock += blk;
+    // Zhang Daoling passive: gaining block also heals
+    if (newState.heroPassive?.type === 'block_heal') {
+      newState.playerHp = Math.min(newState.playerMaxHp, newState.playerHp + (newState.heroPassive.value ?? 1));
+    }
+  }
+
+  const effectiveDraw = card.upgraded ? (def.upgrade.draw ?? def.draw) : def.draw;
+  if (effectiveDraw) {
     const bonusDraw = (comboTriggered && def.combo?.bonusDraw) ? def.combo.bonusDraw : 0;
-    const drawAmount = (card.upgraded ? def.draw + 1 : def.draw) + bonusDraw;
+    const drawAmount = effectiveDraw + bonusDraw;
     const drawResult = drawCards(newState.drawPile, newState.hand, newState.discardPile, drawAmount);
     newState.drawPile = drawResult.drawPile; newState.hand = drawResult.hand; newState.discardPile = drawResult.discardPile;
   }
 
   // Energy gain (immediate)
-  if (def.energyGain) {
-    newState.energy += (card.upgraded && def.upgrade.energyGain ? def.upgrade.energyGain : def.energyGain);
+  const effectiveEnergyGain = card.upgraded ? (def.upgrade.energyGain ?? def.energyGain) : def.energyGain;
+  if (effectiveEnergyGain) {
+    newState.energy += effectiveEnergyGain;
   }
 
   // Energy for next turn
-  if (def.nextTurnEnergy) {
-    newState.pendingEnergy += (card.upgraded && def.upgrade.nextTurnEnergy ? def.upgrade.nextTurnEnergy : def.nextTurnEnergy);
+  const effectiveNextTurnEnergy = card.upgraded ? (def.upgrade.nextTurnEnergy ?? def.nextTurnEnergy) : def.nextTurnEnergy;
+  if (effectiveNextTurnEnergy) {
+    newState.pendingEnergy += effectiveNextTurnEnergy;
   }
 
+  // Track skills played for Wukong passive
+  if (def.type === 'skill') newState.skillsPlayedThisCombat += 1;
+
   // HP loss (cost)
-  if (def.hpLoss) {
-    newState.playerHp -= (card.upgraded && def.upgrade.hpLoss ? def.upgrade.hpLoss : def.hpLoss);
+  const effectiveHpLoss = card.upgraded ? (def.upgrade.hpLoss ?? def.hpLoss) : def.hpLoss;
+  if (effectiveHpLoss) {
+    // Medea passive: half hp loss
+    const actualLoss = state.heroPassive?.type === 'half_hp_loss' ? Math.ceil(effectiveHpLoss / 2) : effectiveHpLoss;
+    newState.playerHp -= actualLoss;
+  }
+
+  // Medea passive: attacks heal 1
+  if (def.damage && state.heroPassive?.type === 'half_hp_loss') {
+    newState.playerHp = Math.min(newState.playerMaxHp, newState.playerHp + 1);
   }
 
   // Check boss phase transitions after damage
@@ -240,6 +310,11 @@ export function executeEnemyTurn(state: CombatState): CombatState {
   });
   newState.enemies = newState.enemies.filter(e => e.currentHp > 0);
 
+  // Heracles passive: heal at start of turn
+  if (newState.heroPassive?.type === 'regen_per_turn') {
+    newState.playerHp = Math.min(newState.playerMaxHp, newState.playerHp + (newState.heroPassive.value ?? 3));
+  }
+
   newState.turnNumber += 1;
   // Accumulate: refill maxEnergy but keep leftover, cap at 10
   newState.energy = Math.min(10, newState.energy + newState.maxEnergy + newState.pendingEnergy);
@@ -250,7 +325,9 @@ export function executeEnemyTurn(state: CombatState): CombatState {
   newState.cardsPlayedThisTurn = [];
   newState.damageDealtThisTurn = 0;
 
-  const drawResult = drawCards(newState.drawPile, [], newState.discardPile, 5);
+  // Freyr passive: +1 draw each turn
+  const bonusDraw = newState.heroPassive?.type === 'extra_draw' ? (newState.heroPassive.value ?? 1) : 0;
+  const drawResult = drawCards(newState.drawPile, [], newState.discardPile, 5 + bonusDraw);
   newState.drawPile = drawResult.drawPile; newState.hand = drawResult.hand; newState.discardPile = drawResult.discardPile;
 
   // Roll new intents with reactive patterns
@@ -273,7 +350,7 @@ export function getPlayableCards(state: CombatState): CardInstance[] {
   return state.hand.filter(c => {
     const def = _cardLookup(c.definitionId);
     if (!def) return false;
-    const cost = c.upgraded ? Math.max(0, def.cost - 1) : def.cost;
+    const cost = c.upgraded ? (def.upgrade.cost ?? Math.max(0, def.cost - 1)) : def.cost;
     // Olympus Presence: first card is free
     if (state.actModifier === 'olympus_presence' && state.cardsPlayedThisTurn.length === 0 && state.turnHistory.flat().length === 0) return true;
     return cost <= state.energy;
