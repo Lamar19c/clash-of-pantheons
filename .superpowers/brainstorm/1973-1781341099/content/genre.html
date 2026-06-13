@@ -1,0 +1,76 @@
+<h2>What kind of game do you want to build?</h2>
+<p class="subtitle">Each option considers scope, feasibility, and how well it showcases AI-assisted development</p>
+
+<div class="options">
+  <div class="option" data-choice="rpg" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>🎭 2D RPG / Adventure</h3>
+      <p>Top-down or side-view exploration game with story, quests, NPCs, and turn-based or real-time combat. Think Zelda-likes, Pokémon-likes, or narrative adventures.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Why it works</h4><ul><li>Naturally surfaced to talk to characters — great for AI dialogue</li><li>Tile-based or sprite-based — manageable art scope</li><li>Deep systems (inventory, combat, quests) to sink your teeth into</li></ul></div>
+        <div class="cons"><h4>Watch out</h4><ul><li>Content-heavy — maps, dialogue, items take time</li><li>Scope can easily balloon</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="roguelike" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>⚔️ Roguelike / Deckbuilder</h3>
+      <p>Procedurally generated runs with permadeath. Could be a card battler (Slay the Spire), a dungeon crawler (Hades-lite), or a tactical grid game (Into the Breach).</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Why it works</h4><ul><li>Procedural generation = huge replayability from modest content</li><li>Well-studied design patterns — lots of prior art to learn from</li><li>Run-based structure makes scoping easier</li></ul></div>
+        <div class="cons"><h4>Watch out</h4><ul><li>Balance is hard — numbers need constant tuning</li><li>Needs strong core loop to stay fun</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="towerdefense" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>🏰 Tower Defense / Strategy</h3>
+      <p>Place defenses, manage resources, survive waves. Could be classic TD, a base-builder (They Are Billions), or an auto-battler.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Why it works</h4><ul><li>Grid-based logic is clean to implement</li><li>Satisfying upgrade paths and progression</li><li>Easy to start simple, add complexity later</li></ul></div>
+        <div class="cons"><h4>Watch out</h4><ul><li>Pathfinding and AI enemy behavior can get complex</li><li>Needs good level design or procedural generation</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="arcade" onclick="toggleSelect(this)">
+    <div class="letter">D</div>
+    <div class="content">
+      <h3>🎮 Arcade / Action</h3>
+      <p>A tight, polished action game: bullet hell, platformer, twin-stick shooter, or a breakout/metroidvania. Focus on mechanics over content.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Why it works</h4><ul><li>Smallest scope — one great mechanic, executed well</li><li>Quick to prototype and iterate</li><li>Most feasible to actually finish</li></ul></div>
+        <div class="cons"><h4>Watch out</h4><ul><li>Game feel is everything — tight controls are hard</li><li>Less "wow" from AI-driven systems</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="sim" onclick="toggleSelect(this)">
+    <div class="letter">E</div>
+    <div class="content">
+      <h3>🌿 Simulation / Sandbox</h3>
+      <p>A living world: colony sim (RimWorld-lite), farming (Stardew-like), creature collector, or a management tycoon with emergent systems.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Why it works</h4><ul><li>Emergent behavior from simple rules — AI's sweet spot</li><li>Systems-driven design maps well to code architecture</li><li>Players create their own stories</li></ul></div>
+        <div class="cons"><h4>Watch out</h4><ul><li>Many interacting systems = integration complexity</li><li>Hard to know if it's fun until many systems are in place</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="puzzle" onclick="toggleSelect(this)">
+    <div class="letter">F</div>
+    <div class="content">
+      <h3>🧩 Puzzle / Word Game</h3>
+      <p>A clever puzzle game: Sokoban variants, match-3 with a twist, word-building, or logic puzzles. Great candidate for AI-generated content.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Why it works</h4><ul><li>Clean, testable logic — easy to verify correctness</li><li>AI can generate infinite puzzle variations</li><li>Web-native — great for sharing</li></ul></div>
+        <div class="cons"><h4>Watch out</h4><ul><li>Puzzle design is a craft — hard to get right</li><li>Niche appeal — smaller audience</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>

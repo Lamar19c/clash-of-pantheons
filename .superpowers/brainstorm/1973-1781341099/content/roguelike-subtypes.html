@@ -1,0 +1,135 @@
+<h2>Which flavor of roguelike?</h2>
+<p class="subtitle">Roguelike / deckbuilder covers several distinct styles — which one feels like your game?</p>
+
+<div class="options">
+  <div class="option" data-choice="card-deckbuilder" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>🃏 Card Battler / Deckbuilder</h3>
+      <p>Slay the Spire, Monster Train, Wildfrost — build your deck through a run, draft cards, find relics, and chain combos in turn-based battles.</p>
+      <div class="mockup">
+        <div class="mockup-header">Combat Screen Concept</div>
+        <div class="mockup-body">
+          <div style="display:flex; gap:16px;">
+            <div style="flex:0 0 180px; border:2px solid #4a9; border-radius:8px; padding:12px; background:#0d1117;">
+              <div style="color:#4a9; font-size:14px; margin-bottom:8px;">🧟 Enemy — 42 HP</div>
+              <div style="color:#666; font-size:11px;">Intent: Attack 12</div>
+              <div style="border-top:1px solid #222; margin-top:8px; padding-top:8px;">
+                <div style="color:#aaa; font-size:10px;">Block: 8</div>
+              </div>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <div class="mock-button" style="background:#c44; border-color:#c44; width:100px; height:60px; font-size:11px;">Strike<br/>6 DMG | 1⚡</div>
+                <div class="mock-button" style="background:#44c; border-color:#44c; width:100px; height:60px; font-size:11px;">Defend<br/>5 BLK | 1⚡</div>
+                <div class="mock-button" style="background:#b8860b; border-color:#b8860b; width:100px; height:60px; font-size:11px;">Sunder<br/>2x Weak | 2⚡</div>
+              </div>
+              <div style="margin-top:8px; color:#fc3; font-size:11px;">⚡ Energy: 3/3 | 📦 Draw Pile: 7 | 🔥 Discard: 4</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div class="pros"><h4>Strengths</h4><ul><li>Turn-based = easier to build and test</li><li>Card/relic combinatorics = deep design space</li><li>Very popular, proven formula</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="action-roguelike" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>⚡ Top-Down Action Roguelike</h3>
+      <p>Hades, Enter the Gungeon, Binding of Isaac — fast-paced room-by-room combat, dodge-and-weave gameplay, upgrades between rooms.</p>
+      <div class="mockup">
+        <div class="mockup-header">Room Layout Concept</div>
+        <div class="mockup-body">
+          <div style="display:flex; gap:8px; align-items:center; justify-content:center; min-height:140px;">
+            <div style="width:24px; height:24px; background:#4af; border-radius:4px; position:relative;">
+              <div style="font-size:9px; color:white; position:absolute; left:28px; white-space:nowrap;">⬆️ You</div>
+            </div>
+            <div style="width:16px; height:16px; background:#f44; border-radius:50%; margin-left:40px; position:relative;">
+              <div style="font-size:9px; color:#f44; position:absolute; left:20px; white-space:nowrap;">Enemy A</div>
+            </div>
+            <div style="width:20px; height:20px; background:#f82; border-radius:50%; margin-left:30px; position:relative;">
+              <div style="font-size:9px; color:#f82; position:absolute; left:24px; white-space:nowrap;">Enemy B</div>
+            </div>
+            <div style="width:60px; height:12px; background:#666; border-radius:2px; margin-left:20px; transform:rotate(-20deg);"></div>
+            <div style="font-size:10px; color:#666; margin-left:20px;">⬜ Room Bounds</div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div class="pros"><h4>Strengths</h4><ul><li>Visceral, satisfying moment-to-moment play</li><li>Great for "one more run" feel</li></ul></div>
+        <div class="cons"><h4>Challenges</h4><ul><li>Real-time combat = more complex state & collision</li><li>Game feel is harder to nail</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="tactical" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>♟️ Tactical Grid Roguelike</h3>
+      <p>Into the Breach, Shogun Showdown — small grid, perfect information, deterministic combat. Every move is a puzzle.</p>
+      <div class="mockup">
+        <div class="mockup-header">Grid Combat Concept</div>
+        <div class="mockup-body">
+          <div style="display:grid; grid-template-columns:repeat(5,48px); gap:2px; width:fit-content; margin:0 auto; background:#111; padding:4px;">
+            <div style="width:48px; height:48px; background:#1a2a1a; display:flex;align-items:center;justify-content:center; font-size:18px;">🦾</div>
+            <div style="width:48px; height:48px; background:#1a1a1a;"></div>
+            <div style="width:48px; height:48px; background:#1a1a1a;"></div>
+            <div style="width:48px; height:48px; background:#2a1a1a; display:flex;align-items:center;justify-content:center; font-size:18px;">👾</div>
+            <div style="width:48px; height:48px; background:#1a1a1a;"></div>
+            <div style="width:48px; height:48px; background:#1a1a1a;"></div>
+            <div style="width:48px; height:48px; background:#2a1a1a; display:flex;align-items:center;justify-content:center; font-size:18px;">👾</div>
+            <div style="width:48px; height:48px; background:#1a2a1a; display:flex;align-items:center;justify-content:center; font-size:18px;">🏰</div>
+            <div style="width:48px; height:48px; background:#1a1a1a;"></div>
+            <div style="width:48px; height:48px; background:#1a1a1a;"></div>
+            <div style="width:48px; height:48px; background:#1a1a1a;"></div>
+            <div style="width:48px; height:48px; background:#1a1a1a;"></div>
+            <div style="width:48px; height:48px; background:#2a1a1a; display:flex;align-items:center;justify-content:center; font-size:18px;">👾</div>
+            <div style="width:48px; height:48px; background:#1a1a1a;"></div>
+            <div style="width:48px; height:48px; background:#1a1a1a;"></div>
+          </div>
+          <div style="display:flex; gap:16px; margin-top:8px; justify-content:center; font-size:11px;">
+            <span>🦾 Mech (You)</span>
+            <span>👾 Vek (Enemy)</span>
+            <span>🏰 Building (Protect)</span>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div class="pros"><h4>Strengths</h4><ul><li>Perfect information = deeply strategic</li><li>Grid logic is clean and testable</li><li>Small scope per encounter</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="traditional" onclick="toggleSelect(this)">
+    <div class="letter">D</div>
+    <div class="content">
+      <h3>🏛️ Traditional Roguelike</h3>
+      <p>Brogue, Cogmind, Dungeon Crawl Stone Soup — procedurally generated dungeon floors, ASCII or simple tiles, deep item/enemy interactions.</p>
+      <div class="mockup">
+        <div class="mockup-header">Dungeon View Concept</div>
+        <div class="mockup-body">
+          <div style="font-family:monospace; font-size:11px; line-height:1.4; background:#0a0a0a; padding:16px; color:#aaa; max-width:400px; margin:0 auto;">
+            <span style="color:#666;">#####.......#####</span><br/>
+            <span style="color:#666;">#</span>...<span style="color:#fc3;">⚔</span>..<span style="color:#f44;">g</span>....<span style="color:#666;">#</span><br/>
+            <span style="color:#666;">#</span>....<span style="color:#f44;">g</span>...<span style="color:#666;">+</span>...<span style="color:#666;">#</span><br/>
+            <span style="color:#666;">#</span>.<span style="color:#a0f;">@</span>.......<span style="color:#fc3;">$</span>.<span style="color:#666;">#</span><br/>
+            <span style="color:#666;">#####+########</span>
+          </div>
+          <div style="display:flex; gap:12px; margin-top:8px; justify-content:center; font-size:10px;">
+            <span style="color:#a0f;">@ You</span>
+            <span style="color:#f44;">g Goblin</span>
+            <span style="color:#fc3;">⚔ Sword | $ Gold</span>
+            <span style="color:#666;">+ Door</span>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div class="pros"><h4>Strengths</h4><ul><li>Rich systemic depth — items interact in surprising ways</li><li>Easy to render — ASCII or simple sprites</li><li>Devoted fanbase</li></ul></div>
+        <div class="cons"><h4>Challenges</h4><ul><li>Hardest to make accessible</li><li>Niche audience</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
