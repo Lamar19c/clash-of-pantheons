@@ -27,6 +27,9 @@ export interface CardDefinition {
   damage?: number;
   block?: number;
   draw?: number;
+  energyGain?: number;
+  nextTurnEnergy?: number;
+  hpLoss?: number;
   description: LocalizedString;
   rarity: CardRarity;
   hero: HeroId | 'neutral';

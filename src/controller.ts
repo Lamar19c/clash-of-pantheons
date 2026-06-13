@@ -31,8 +31,34 @@ export class GameController {
 
   start(): void { this.showTitleScreen(); }
 
+  // ═══════════════════════ UNLOCKS ═══════════════════════
+  private checkUnlocks(): void {
+    // Unlock Wukong at 50 Ambrosia
+    if (this.metaState.ambrosia >= 50 && !this.metaState.unlockedHeroes.includes('wukong')) {
+      this.metaState.unlockedHeroes.push('wukong');
+      saveMeta(this.metaState);
+    }
+    // Unlock cards at thresholds
+    const cardUnlocks = [
+      { cost: 20, ids: ['chain_lightning', 'punish'] },
+      { cost: 40, ids: ['finishing_blow', 'momentum'] },
+      { cost: 60, ids: ['adrenaline', 'execution'] },
+    ];
+    for (const tier of cardUnlocks) {
+      if (this.metaState.ambrosia >= tier.cost) {
+        for (const id of tier.ids) {
+          if (!this.metaState.unlockedCards.includes(id)) {
+            this.metaState.unlockedCards.push(id);
+          }
+        }
+      }
+    }
+    saveMeta(this.metaState);
+  }
+
   // ═══════════════════════ TITLE ═══════════════════════
   private showTitleScreen(): void {
+    this.checkUnlocks();
     renderTitleScreen(this.container, this.metaState, hasSavedRun(),
       (heroId) => this.startNewRun(heroId as any),
       () => this.continueRun());
@@ -300,14 +326,18 @@ export class GameController {
     playDefeatSound();
     const ambrosiaEarned = this.runState ? Math.floor(this.runState.currentAct * 10) + 5 : 5;
     this.metaState.ambrosia += ambrosiaEarned;
+    this.checkUnlocks();
     saveMeta(this.metaState);
     deleteRun();
     this.combatState = null;
     this.runState = null;
 
+    const unlockMsg = this.metaState.unlockedHeroes.includes('wukong') && !this.metaState.unlockedHeroes.includes('wukong')
+      ? '' : '';
     this.container.innerHTML = `<div class="overlay-screen">
       <h1 style="color:var(--red);font-family:var(--font-display);">败北</h1>
-      <p>获得 ${ambrosiaEarned} 💎 神露</p>
+      <p>获得 ${ambrosiaEarned} 💎 神露（总计: ${this.metaState.ambrosia}）</p>
+      ${this.metaState.unlockedHeroes.includes('wukong') ? '<p style="color:var(--gold);">🐒 孙悟空已解锁！</p>' : ''}
       <button class="btn" id="btn-return">返回主菜单</button></div>`;
     this.container.querySelector('#btn-return')!.addEventListener('click', () => this.showTitleScreen());
   }
@@ -319,9 +349,7 @@ export class GameController {
     this.metaState.ambrosia += ambrosiaEarned;
     const heroId = this.runState.heroId;
     this.metaState.highestAscension[heroId] = Math.max(this.metaState.highestAscension[heroId] || 0, (this.runState.ascensionLevel || 0) + 1);
-    if (this.metaState.ambrosia >= 50 && !this.metaState.unlockedHeroes.includes('wukong')) {
-      this.metaState.unlockedHeroes.push('wukong');
-    }
+    this.checkUnlocks();
     saveMeta(this.metaState);
     deleteRun();
     this.combatState = null;
