@@ -79,4 +79,41 @@ export const ALL_ENEMIES: EnemyDefinition[] = [
       { minTurn: 2, weight: 25, intent: { type: 'buff', value: 4, description: 'Gain 4 Strength' } },
       { minTurn: 3, weight: 25, intent: { type: 'attack', value: 35, description: 'God Killer: Deal 35 damage' } },
     ], isBoss: true, isElite: false, act: 3 },
+  // ═══════════════════ EXPANDED ENEMIES ═══════════════════
+  { id: 'skeleton_soldier', name: { en: 'Skeleton Soldier', zh: '骷髅士兵' }, hp: 35, maxHp: 35, block: 0,
+    patterns: [
+      { minTurn: 1, weight: 50, intent: { type: 'attack', value: 7, description: 'Deal 7 damage' } },
+      { minTurn: 2, weight: 50, intent: { type: 'block', value: 6, description: 'Gain 6 Block' } },
+    ], isBoss: false, isElite: false, act: 1 },
+  { id: 'gorgon', name: { en: 'Gorgon', zh: '蛇发女妖' }, hp: 40, maxHp: 40, block: 0,
+    patterns: [
+      { minTurn: 1, weight: 40, intent: { type: 'debuff', value: 2, description: 'Apply 2 Weak' } },
+      { minTurn: 1, weight: 40, intent: { type: 'attack', value: 9, description: 'Deal 9 damage' } },
+      { minTurn: 2, weight: 20, intent: { type: 'block', value: 10, description: 'Gain 10 Block' } },
+    ], isBoss: false, isElite: false, act: 1 },
+  { id: 'dark_elf', name: { en: 'Dark Elf', zh: '黑暗精灵' }, hp: 48, maxHp: 48, block: 0,
+    patterns: [
+      { minTurn: 1, weight: 35, intent: { type: 'attack', value: 13, description: 'Deal 13 damage' } },
+      { minTurn: 1, weight: 35, intent: { type: 'attack', value: 8, description: 'Deal 8 damage' } },
+      { minTurn: 2, weight: 30, intent: { type: 'buff', value: 3, description: 'Gain 3 Strength' } },
+    ], isBoss: false, isElite: false, act: 2 },
+  { id: 'valkyrie_elite', name: { en: 'Valkyrie', zh: '女武神' }, hp: 85, maxHp: 85, block: 0,
+    patterns: [
+      { minTurn: 1, weight: 30, intent: { type: 'attack', value: 20, description: 'Deal 20 damage' } },
+      { minTurn: 1, weight: 30, intent: { type: 'block', value: 18, description: 'Gain 18 Block' } },
+      { minTurn: 2, weight: 40, intent: { type: 'buff', value: 4, description: 'Gain 4 Strength' } },
+    ], isBoss: false, isElite: true, act: 2 },
+  { id: 'fox_spirit', name: { en: 'Fox Spirit', zh: '狐妖' }, hp: 55, maxHp: 55, block: 0,
+    patterns: [
+      { minTurn: 1, weight: 40, intent: { type: 'debuff', value: 2, description: 'Apply 2 Vulnerable' } },
+      { minTurn: 1, weight: 30, intent: { type: 'attack', value: 15, description: 'Deal 15 damage' } },
+      { minTurn: 2, weight: 30, intent: { type: 'block', value: 8, description: 'Gain 8 Block' } },
+    ], isBoss: false, isElite: false, act: 3 },
+  { id: 'jade_emperor_elite', name: { en: 'Jade Emperor', zh: '玉皇大帝' }, hp: 110, maxHp: 110, block: 0,
+    patterns: [
+      { minTurn: 1, weight: 25, intent: { type: 'attack', value: 22, description: 'Deal 22 damage' } },
+      { minTurn: 1, weight: 25, intent: { type: 'block', value: 20, description: 'Gain 20 Block' } },
+      { minTurn: 2, weight: 25, intent: { type: 'buff', value: 5, description: 'Gain 5 Strength' } },
+      { minTurn: 3, weight: 25, intent: { type: 'debuff', value: 3, description: 'Apply 3 Weak' } },
+    ], isBoss: false, isElite: true, act: 3 },
 ];

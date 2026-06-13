@@ -4,31 +4,43 @@ import { getFavorProgress, getReadyUltimates } from '../engine/favor';
 import { getPlayableCards } from '../engine/combat';
 import { renderHand } from './card-view';
 
+const GOD_ICONS: Record<string, string> = {
+  ares: '⚔️', athena: '🦉', apollo: '☀️', thor: '🔨', odin: '👁️', freyja: '🌸', nezha: '🔥', guanyin: '🌊', longwang: '🐉',
+};
+
 export function renderCombat(
   state: CombatState, container: HTMLElement,
   onCardClick: (uuid: string) => void, onEndTurn: () => void, onUnleash: (godId: GodId) => void
 ): void {
   container.innerHTML = `
-    <div id="combat-hud">
-      <div class="hud-stat">❤️ <div class="hp-bar"><div class="hp-fill" style="width:${(state.playerHp/state.playerMaxHp)*100}%"></div></div> ${state.playerHp}/${state.playerMaxHp}</div>
-      <div class="hud-stat"><span class="block-display">🛡️ ${state.playerBlock}</span></div>
-      <div class="hud-stat"><span class="energy-display">⚡ ${state.energy}/${state.maxEnergy}</span></div>
-      <div class="hud-stat">📦 ${state.drawPile.length} | 🔥 ${state.discardPile.length}</div>
-    </div>
-    <div id="enemy-area"></div>
-    <div id="favor-area"></div>
-    <div id="hand-area"></div>`;
+    <div class="combat-screen">
+      <div class="combat-hud">
+        <div class="hud-group">
+          <div class="hud-hp"><span>❤️</span><div class="hp-bar"><div class="hp-fill" style="width:${Math.max(0,(state.playerHp/state.playerMaxHp)*100)}%"></div></div><span>${state.playerHp}/${state.playerMaxHp}</span></div>
+          ${state.playerBlock > 0 ? `<span class="hud-block">🛡️ ${state.playerBlock}</span>` : ''}
+        </div>
+        <div class="hud-group">
+          <span class="hud-energy">⚡ ${state.energy}/${state.maxEnergy}</span>
+          <span class="hud-deck">📦${state.drawPile.length} 🔥${state.discardPile.length}</span>
+        </div>
+      </div>
+      <div class="enemy-area" id="enemy-area"></div>
+      <div class="favor-area" id="favor-area"></div>
+      <div class="hand-area" id="hand-area"></div>
+    </div>`;
 
   // Enemies
   const enemyArea = container.querySelector('#enemy-area')!;
   for (const enemy of state.enemies) {
     const el = document.createElement('div');
-    el.className = `enemy ${enemy.currentHp <= 0 ? 'dead' : ''}`;
+    el.className = `enemy-slot ${enemy.currentHp <= 0 ? 'dead' : ''}`;
+    el.id = `enemy-${enemy.uuid}`;
     el.innerHTML = `
-      <div style="font-size:28px;">${enemy.currentHp > 0 ? '👾' : '💀'}</div>
-      <div style="font-size:11px;font-weight:bold;">${enemy.currentHp}/${enemy.maxHp}</div>
-      ${enemy.block > 0 ? `<div style="color:#4af;font-size:10px;">🛡️ ${enemy.block}</div>` : ''}
-      ${enemy.currentIntent ? `<div class="enemy-intent ${enemy.currentIntent.type}">${enemy.currentIntent.description}</div>` : ''}`;
+      <div class="enemy-sprite">${enemy.currentHp > 0 ? '👾' : '💀'}</div>
+      <div class="enemy-name">${enemy.currentHp}/${enemy.maxHp}</div>
+      <div class="enemy-hp-mini"><div class="enemy-hp-fill" style="width:${Math.max(0,(enemy.currentHp/enemy.maxHp)*100)}%"></div></div>
+      ${enemy.block > 0 ? `<div style="font-size:10px;color:var(--blue);">🛡${enemy.block}</div>` : ''}
+      ${enemy.currentIntent ? `<div class="enemy-intent-badge ${enemy.currentIntent.type}">${enemy.currentIntent.description}</div>` : ''}`;
     enemyArea.appendChild(el);
   }
 
@@ -40,31 +52,33 @@ export function renderCombat(
     if (!godDef) continue;
     const progress = getFavorProgress(state, godId);
     const isReady = readyUltimates.includes(godId);
-    const isUnleashed = state.unleashedGods.has(godId);
+    const isUsed = state.unleashedGods.has(godId);
 
     const el = document.createElement('div');
-    el.className = 'favor-meter';
+    el.className = `favor-god ${isReady ? 'ready' : ''} ${isUsed ? 'used' : ''}`;
     el.innerHTML = `
-      <div class="favor-god-name"><span>${godDef.name.en}</span><span style="font-size:9px;color:#888;">${state.favorMeters.get(godId)??0}/${godDef.favorThreshold}</span></div>
-      <div class="favor-bar"><div class="favor-fill" style="width:${progress*100}%"></div></div>
-      ${isUnleashed ? '<div style="font-size:8px;color:#555;">Used</div>' : ''}`;
+      <div class="favor-god-icon">${GOD_ICONS[godId] || '✨'}</div>
+      <div class="favor-god-info">
+        <div class="favor-god-name">${godDef.name.en}</div>
+        <div class="favor-god-bar"><div class="favor-god-fill" style="width:${progress*100}%"></div></div>
+        <div class="favor-god-count">${state.favorMeters.get(godId)??0}/${godDef.favorThreshold}</div>
+      </div>`;
 
-    if (isReady && !isUnleashed) {
-      const btn = document.createElement('div');
-      btn.className = 'ultimate-ready';
+    if (isReady && !isUsed) {
+      const btn = document.createElement('button');
+      btn.className = 'favor-unleash-btn';
       btn.textContent = `⚡ ${godDef.ultimateName.en}`;
-      btn.style.cssText = 'margin-top:2px;';
-      btn.onclick = () => onUnleash(godId);
+      btn.addEventListener('click', (e) => { e.stopPropagation(); onUnleash(godId); });
       el.appendChild(btn);
     }
     favorArea.appendChild(el);
   }
 
-  // End Turn
+  // End Turn button
   const endBtn = document.createElement('button');
-  endBtn.id = 'end-turn-btn';
-  endBtn.textContent = 'End Turn';
-  endBtn.onclick = onEndTurn;
+  endBtn.className = 'end-turn-btn';
+  endBtn.textContent = 'End Turn ▶';
+  endBtn.addEventListener('click', onEndTurn);
   container.appendChild(endBtn);
 
   // Hand

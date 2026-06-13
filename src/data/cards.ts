@@ -133,4 +133,135 @@ export const ALL_CARDS: CardDefinition[] = [
     rarity: 'common', hero: 'neutral', upgrade: {},
     flavor: { en: 'Pride comes before the fall.', zh: '骄兵必败。' },
   },
+  // ═══════════════════ EXPANDED CARDS ═══════════════════
+  // ── Zeus Expanded ──
+  {
+    id: 'thunderstorm', name: { en: 'Thunderstorm', zh: '雷暴' }, type: 'attack', cost: 2, damage: 7,
+    description: { en: 'Deal 7 damage to ALL enemies twice.', zh: '对所有敌人造成7点伤害两次。' }, rarity: 'uncommon', hero: 'zeus',
+    upgrade: { damage: 10 }, flavor: { en: 'The heavens rage.', zh: '天穹震怒。' },
+  },
+  {
+    id: 'kings_decree', name: { en: "King's Decree", zh: '神王敕令' }, type: 'skill', cost: 1, block: 7,
+    description: { en: 'Gain 7 Block. Gain 1 Energy next turn.', zh: '获得7点格挡，下回合+1能量。' }, rarity: 'uncommon', hero: 'zeus',
+    upgrade: { block: 10 }, flavor: { en: 'The king commands.', zh: '神王下令。' },
+  },
+  {
+    id: 'eagle_strike', name: { en: 'Eagle Strike', zh: '鹰击' }, type: 'attack', cost: 1, damage: 9,
+    description: { en: 'Deal 9 damage. Apply 1 Vulnerable.', zh: '造成9点伤害，施加1层易伤。' }, rarity: 'common', hero: 'zeus',
+    upgrade: { damage: 12 }, flavor: { en: 'His eagles never miss.', zh: '他的神鹰从不失手。' },
+  },
+  {
+    id: 'stormcaller', name: { en: 'Stormcaller', zh: '风暴召唤' }, type: 'power', cost: 2,
+    description: { en: 'Whenever you play a Skill, deal 3 damage to a random enemy.', zh: '每打出一张技能牌，对随机敌人造成3点伤害。' },
+    rarity: 'uncommon', hero: 'zeus', upgrade: { cost: 1 }, flavor: { en: 'The storm answers his call.', zh: '风暴回应他的召唤。' },
+  },
+  {
+    id: 'olympian_fury', name: { en: 'Olympian Fury', zh: '奥林匹斯之怒' }, type: 'attack', cost: 3, damage: 28,
+    description: { en: 'Deal 28 damage. Exhaust.', zh: '造成28点伤害。消耗。' }, rarity: 'rare', hero: 'zeus',
+    upgrade: { damage: 36 }, flavor: { en: 'The wrath of Olympus.', zh: '奥林匹斯的怒火。' },
+  },
+  {
+    id: 'cloud_chariot', name: { en: 'Cloud Chariot', zh: '云车' }, type: 'skill', cost: 1, block: 5, draw: 1,
+    description: { en: 'Gain 5 Block. Draw 1 card.', zh: '获得5点格挡，抽1张牌。' }, rarity: 'common', hero: 'zeus',
+    upgrade: { block: 7, draw: 2 }, flavor: { en: 'Ride the clouds.', zh: '腾云驾雾。' },
+  },
+  {
+    id: 'master_bolt', name: { en: 'Master Bolt', zh: '主神之雷' }, type: 'attack', cost: 2, damage: 16,
+    description: { en: 'Deal 16 damage. Apply 1 Weak.', zh: '造成16点伤害，施加1层虚弱。' }, rarity: 'uncommon', hero: 'zeus',
+    upgrade: { damage: 21 }, flavor: { en: 'The most powerful bolt.', zh: '最强大的雷电。' },
+  },
+
+  // ── Wukong Expanded ──
+  {
+    id: 'ruyi_bang', name: { en: 'Ruyi Jingu Bang', zh: '如意金箍棒' }, type: 'attack', cost: 2, damage: 18,
+    description: { en: 'Deal 18 damage. Scales with Strength.', zh: '造成18点伤害，随力量成长。' }, rarity: 'uncommon', hero: 'wukong',
+    upgrade: { damage: 24 }, flavor: { en: 'The pillar that holds the ocean.', zh: '定海神针。' },
+  },
+  {
+    id: 'fire_eyes', name: { en: 'Fiery Golden Eyes', zh: '火眼金睛' }, type: 'power', cost: 1,
+    description: { en: 'Whenever you draw a card, gain 1 Block.', zh: '每抽一张牌获得1点格挡。' }, rarity: 'uncommon', hero: 'wukong',
+    upgrade: { cost: 0 }, flavor: { en: 'Nothing escapes his gaze.', zh: '火眼金睛，无所遁形。' },
+  },
+  {
+    id: 'hair_clones', name: { en: 'Hair Clones', zh: '毫毛分身' }, type: 'skill', cost: 1, block: 4,
+    description: { en: 'Gain 4 Block. Play the top card of your draw pile.', zh: '获得4点格挡。打出牌堆顶的一张牌。' },
+    rarity: 'rare', hero: 'wukong', upgrade: { block: 6 }, flavor: { en: 'A hundred clones from a single hair.', zh: '一根毫毛，百个分身。' },
+  },
+  {
+    id: 'somersault_kick', name: { en: 'Somersault Kick', zh: '筋斗踢' }, type: 'attack', cost: 1, damage: 7, block: 3,
+    description: { en: 'Deal 7 damage. Gain 3 Block.', zh: '造成7点伤害，获得3点格挡。' }, rarity: 'common', hero: 'wukong',
+    upgrade: { damage: 10, block: 5 }, flavor: { en: 'Flipping through the air.', zh: '空中翻腾。' },
+  },
+  {
+    id: 'peach_garden', name: { en: 'Peach Garden', zh: '蟠桃园' }, type: 'skill', cost: 1,
+    description: { en: 'Heal 10 HP. Exhaust.', zh: '回复10点生命。消耗。' }, rarity: 'uncommon', hero: 'wukong',
+    upgrade: { cost: 0 }, flavor: { en: 'Stolen from the celestial garden.', zh: '偷自蟠桃园。' },
+  },
+  {
+    id: 'monkey_king_rage', name: { en: 'Monkey King Rage', zh: '大圣之怒' }, type: 'attack', cost: 3, damage: 24,
+    description: { en: 'Deal 24 damage. Gain 2 Strength this combat.', zh: '造成24点伤害，本场战斗获得2点力量。' },
+    rarity: 'rare', hero: 'wukong', upgrade: { damage: 30 }, flavor: { en: 'Heaven trembles.', zh: '天庭颤抖。' },
+  },
+  {
+    id: 'quick_strike', name: { en: 'Quick Strike', zh: '迅击' }, type: 'attack', cost: 0, damage: 4,
+    description: { en: 'Deal 4 damage.', zh: '造成4点伤害。' }, rarity: 'uncommon', hero: 'wukong',
+    upgrade: { damage: 6 }, flavor: { en: 'Too fast to see.', zh: '快如闪电。' },
+  },
+
+  // ── Neutral Expanded ──
+  {
+    id: 'war_cry', name: { en: 'War Cry', zh: '战吼' }, type: 'skill', cost: 0,
+    description: { en: 'Gain 2 Strength this turn.', zh: '本回合获得2点力量。' }, rarity: 'uncommon', hero: 'neutral',
+    upgrade: { cost: 0 }, flavor: { en: 'A cry that shakes the battlefield.', zh: '震撼战场的怒吼。' },
+  },
+  {
+    id: 'iron_wall', name: { en: 'Iron Wall', zh: '铁壁' }, type: 'skill', cost: 2, block: 15,
+    description: { en: 'Gain 15 Block.', zh: '获得15点格挡。' }, rarity: 'common', hero: 'neutral',
+    upgrade: { block: 20 }, flavor: { en: 'An unbreakable defense.', zh: '坚不可摧的防御。' },
+  },
+  {
+    id: 'divine_smite', name: { en: 'Divine Smite', zh: '神圣惩戒' }, type: 'attack', cost: 2, damage: 12,
+    description: { en: 'Deal 12 damage. If enemy has Vulnerable, deal 18 instead.', zh: '造成12点伤害。若敌人有易伤则造成18点。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { damage: 16 }, flavor: { en: 'Judgment falls.', zh: '审判降临。' },
+  },
+  {
+    id: 'adrenaline', name: { en: 'Adrenaline', zh: '肾上腺素' }, type: 'skill', cost: 0,
+    description: { en: 'Gain 1 Energy. Draw 2 cards. Exhaust.', zh: '获得1点能量，抽2张牌。消耗。' },
+    rarity: 'rare', hero: 'neutral', upgrade: { draw: 3 }, flavor: { en: 'A surge of divine power.', zh: '神圣力量的涌动。' },
+  },
+  {
+    id: 'phantom_blade', name: { en: 'Phantom Blade', zh: '幻影之刃' }, type: 'attack', cost: 1, damage: 5,
+    description: { en: 'Deal 5 damage. Apply 1 Weak. Apply 1 Vulnerable.', zh: '造成5点伤害，施加1层虚弱和1层易伤。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { damage: 8 }, flavor: { en: 'A blade that cuts body and soul.', zh: '斩身亦斩魂。' },
+  },
+  {
+    id: 'guardian_angel', name: { en: 'Guardian Angel', zh: '守护天使' }, type: 'power', cost: 1,
+    description: { en: 'At the start of each turn, gain 3 Block.', zh: '每回合开始时获得3点格挡。' },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { cost: 0 }, flavor: { en: 'Protected by the divine.', zh: '神明护佑。' },
+  },
+  {
+    id: 'curse_of_fear', name: { en: 'Curse of Fear', zh: '恐惧诅咒' }, type: 'curse', cost: 0,
+    description: { en: 'Unplayable. At end of turn, lose 1 Strength.', zh: '无法打出。回合结束时失去1点力量。' },
+    rarity: 'common', hero: 'neutral', upgrade: {}, flavor: { en: 'Fear grips your heart.', zh: '恐惧攫住你的心。' },
+  },
+  {
+    id: 'blood_sacrifice', name: { en: 'Blood Sacrifice', zh: '血祭' }, type: 'skill', cost: 0,
+    description: { en: 'Lose 5 HP. Gain 2 Energy.', zh: '失去5点生命，获得2点能量。' }, rarity: 'uncommon', hero: 'neutral',
+    upgrade: { cost: 0 }, flavor: { en: 'Power demands sacrifice.', zh: '力量需要牺牲。' },
+  },
+  {
+    id: 'execution', name: { en: 'Execution', zh: '处决' }, type: 'attack', cost: 2, damage: 10,
+    description: { en: 'Deal 10 damage. Deals double if enemy HP is below 50%.', zh: '造成10点伤害。敌人生命低于50%时翻倍。' },
+    rarity: 'rare', hero: 'neutral', upgrade: { damage: 14 }, flavor: { en: 'Finish them.', zh: '终结他们。' },
+  },
+  {
+    id: 'mana_crystal', name: { en: 'Mana Crystal', zh: '法力水晶' }, type: 'power', cost: 1,
+    description: { en: 'Gain 1 Energy at the start of each turn.', zh: '每回合开始时获得1点能量。' },
+    rarity: 'rare', hero: 'neutral', upgrade: { cost: 0 }, flavor: { en: 'A crystal of pure power.', zh: '纯净力量的水晶。' },
+  },
+  {
+    id: 'parry', name: { en: 'Parry', zh: '格挡反击' }, type: 'skill', cost: 1, block: 5,
+    description: { en: 'Gain 5 Block. Deal 3 damage to a random enemy.', zh: '获得5点格挡，对随机敌人造成3点伤害。' },
+    rarity: 'common', hero: 'neutral', upgrade: { block: 7, damage: 5 }, flavor: { en: 'Block and counter.', zh: '格挡并反击。' },
+  },
 ];
