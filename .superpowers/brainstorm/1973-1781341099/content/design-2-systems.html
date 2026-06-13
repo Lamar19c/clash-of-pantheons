@@ -1,0 +1,140 @@
+<h2>Section 2: Card & Combat Systems / 卡牌与战斗系统</h2>
+<p class="subtitle">How cards work, how combat flows, and how Divine Favor fits in</p>
+
+<div class="mockup" style="margin-bottom:16px;">
+  <div class="mockup-header">🃏 Card Types / 卡牌类型</div>
+  <div class="mockup-body" style="font-size:12px;">
+    <p style="color:#aaa;">Every card has a <strong>type</strong> that determines which god it pleases:</p>
+    <p style="color:#888;font-size:11px;">每张卡牌有一个类型，决定取悦哪位神明：</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
+      <div style="background:#1a0a0a; padding:10px; border-radius:4px; border-left:3px solid #f44;">
+        <div style="color:#f44; font-size:13px;"><strong>⚔️ Attack / 攻击牌</strong></div>
+        <div style="color:#888;font-size:10px;margin-top:2px;">Deal damage directly. Pleases: Ares, Thor, 哪吒</div>
+        <div style="color:#666;font-size:10px;">直接造成伤害。取悦战神系神明。</div>
+        <div style="margin-top:4px; font-size:9px; color:#888;">Example: "Thunderbolt" — Deal 8 DMG. Gain 2 Block.</div>
+        <div style="font-size:9px; color:#666;">例：「雷霆一击」造成8点伤害，获得2格挡</div>
+      </div>
+
+      <div style="background:#0a0a1a; padding:10px; border-radius:4px; border-left:3px solid #4af;">
+        <div style="color:#4af; font-size:13px;"><strong>🛡️ Skill / 技能牌</strong></div>
+        <div style="color:#888;font-size:10px;margin-top:2px;">Block, draw, manipulate. Pleases: Athena, Odin, 观音</div>
+        <div style="color:#666;font-size:10px;">格挡、抽牌、操作。取悦智慧/慈悲系神明。</div>
+        <div style="margin-top:4px; font-size:9px; color:#888;">Example: "Divine Shield" — Gain 12 Block. Draw 1 card.</div>
+        <div style="font-size:9px; color:#666;">例：「神圣护盾」获得12格挡，抽1张牌</div>
+      </div>
+
+      <div style="background:#0a1a0a; padding:10px; border-radius:4px; border-left:3px solid #4f4;">
+        <div style="color:#4f4; font-size:13px;"><strong>✨ Power / 能力牌</strong></div>
+        <div style="color:#888;font-size:10px;margin-top:2px;">Permanent buffs for the combat. Pleases: Apollo, Freyja, 龙王</div>
+        <div style="color:#666;font-size:10px;">整场战斗的永久Buff。取悦太阳/魔法系神明。</div>
+        <div style="margin-top:4px; font-size:9px; color:#888;">Example: "Sun's Blessing" — All attacks deal +3 DMG this combat.</div>
+        <div style="font-size:9px; color:#666;">例：「太阳祝福」本场战斗所有攻击+3伤害</div>
+      </div>
+
+      <div style="background:#1a1408; padding:10px; border-radius:4px; border-left:3px solid #d4a017;">
+        <div style="color:#d4a017; font-size:13px;"><strong>🌀 Curse / 诅咒牌</strong></div>
+        <div style="color:#888;font-size:10px;margin-top:2px;">Dead weight in your deck. Gains NO favor. Enemies inflict these.</div>
+        <div style="color:#666;font-size:10px;">牌组中的负担。不产生任何恩赐。敌人施加。</div>
+        <div style="margin-top:4px; font-size:9px; color:#888;">Example: "Hubris" — Unplayable. At end of turn, lose 2 HP.</div>
+        <div style="font-size:9px; color:#666;">例：「傲慢」无法打出。回合结束失去2点生命</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mockup" style="margin-bottom:16px;">
+  <div class="mockup-header">🙏 Divine Favor System / 神明恩赐系统（详细）</div>
+  <div class="mockup-body" style="font-size:12px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div>
+        <h3 style="color:#fc3;font-size:13px;">How Favor Works / 恩赐规则</h3>
+        <ul style="color:#aaa;font-size:11px;padding-left:16px;">
+          <li>Each combat: 3 gods are randomly chosen from a pool of 6</li>
+          <li style="color:#888;">每场战斗从6位神明中随机选3位旁观</li>
+          <li>Playing a card of matching type → +1 Favor to that god</li>
+          <li style="color:#888;">打出匹配类型的卡牌 → 该神明恩赐+1</li>
+          <li>Favor meter requires <strong>5-8 points</strong> to fill (varies by god)</li>
+          <li style="color:#888;">恩赐条需要<strong>5-8点</strong>填满（不同神明不同）</li>
+          <li>Once filled → Ultimate becomes available, can be cast <strong>once</strong> that combat</li>
+          <li style="color:#888;">填满后→终极技能可用，每场战斗仅能释放<strong>一次</strong></li>
+          <li>Favor <strong>resets</strong> each combat</li>
+          <li style="color:#888;">恩赐<strong>每场战斗重置</strong></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:#fc3;font-size:13px;">Ultimate Examples / 终极技能示例</h3>
+        <div style="font-size:10px;">
+          <div style="background:#1a0a0a; padding:6px; border-radius:3px; margin-bottom:4px;">
+            <span style="color:#f44;">⚔️ War God's Frenzy / 战神之怒</span>
+            <div style="color:#888;">Deal 30 DMG to all enemies. Requires: 0 energy.</div>
+            <div style="color:#666;">对所有敌人造成30点伤害。消耗：0能量。</div>
+          </div>
+          <div style="background:#0a0a1a; padding:6px; border-radius:3px; margin-bottom:4px;">
+            <span style="color:#4af;">🦉 Divine Strategy / 神圣策略</span>
+            <div style="color:#888;">Gain 25 Block. Draw until hand is full. 0 energy.</div>
+            <div style="color:#666;">获得25格挡。抽牌至手牌上限。0能量。</div>
+          </div>
+          <div style="background:#1a1408; padding:6px; border-radius:3px; margin-bottom:4px;">
+            <span style="color:#d4a017;">☀️ Solar Flare / 太阳耀斑</span>
+            <div style="color:#888;">Double all damage this turn. Costs 0 energy.</div>
+            <div style="color:#666;">本回合所有伤害翻倍。消耗0能量。</div>
+          </div>
+          <div style="background:#0a1a0a; padding:6px; border-radius:3px;">
+            <span style="color:#4f4;">🐉 Dragon King's Flood / 龙王之洪</span>
+            <div style="color:#888;">Apply 3 Weak + 3 Vulnerable to all enemies. 0 energy.</div>
+            <div style="color:#666;">给所有敌人施加3层虚弱+3层易伤。0能量。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mockup" style="margin-bottom:16px;">
+  <div class="mockup-header">⚡ Combat Flow / 战斗流程</div>
+  <div class="mockup-body" style="font-size:12px;">
+    <div style="text-align:center; color:#aaa;">
+      <strong>Player Turn / 玩家回合</strong>
+      <div style="display:flex; gap:4px; justify-content:center; margin:6px 0; font-size:10px; color:#888;">
+        <span>3 Energy / 能量</span> ·
+        <span>Draw 5 cards / 抽5张</span> ·
+        <span>Play any cards</span> ·
+        <span>Cast Ultimate if ready</span> ·
+        <span>End turn</span>
+      </div>
+      <div style="border-top:1px solid #333; padding-top:6px; margin-top:6px;">
+        <strong>Enemy Turn / 敌人回合</strong>
+        <div style="font-size:10px; color:#888; margin-top:4px;">
+          Enemies show <strong>intent</strong> (Attack / Block / Buff / Debuff) → execute action
+        </div>
+        <div style="font-size:10px; color:#666;">
+          敌人显示<strong>意图</strong>（攻击/格挡/增益/减益）→ 执行行动
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mockup">
+  <div class="mockup-header">📦 Between Fights / 战斗之间</div>
+  <div class="mockup-body" style="font-size:12px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+      <div style="background:#0d0d0d; padding:8px; border-radius:4px; text-align:center;">
+        <div style="color:#fc3;">🃏 Card Reward</div>
+        <div style="color:#888;font-size:10px;">Pick 1 of 3 cards</div>
+        <div style="color:#666;font-size:10px;">三选一获得卡牌</div>
+      </div>
+      <div style="background:#0d0d0d; padding:8px; border-radius:4px; text-align:center;">
+        <div style="color:#fc3;">💎 Relic / 遗物</div>
+        <div style="color:#888;font-size:10px;">Passive bonuses (rare)</div>
+        <div style="color:#666;font-size:10px;">获得被动加成（稀有）</div>
+      </div>
+      <div style="background:#0d0d0d; padding:8px; border-radius:4px; text-align:center;">
+        <div style="color:#fc3;">🏪 Shop / 商店</div>
+        <div style="color:#888;font-size:10px;">Buy cards, relics, remove</div>
+        <div style="color:#666;font-size:10px;">购买卡牌、遗物、删除卡牌</div>
+      </div>
+    </div>
+  </div>
+</div>

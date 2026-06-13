@@ -1,0 +1,28 @@
+import type { RelicDefinition } from '../types';
+
+export const ALL_RELICS: RelicDefinition[] = [
+  { id: 'hermes_sandals', name: { en: "Hermes' Sandals", zh: '赫尔墨斯之靴' },
+    description: { en: 'Start each combat with +1 Energy.', zh: '每场战斗开始时+1能量。' },
+    rarity: 'common', trigger: 'on_combat_start', effect: { type: 'extra_energy', value: 1 } },
+  { id: 'dragon_pearl', name: { en: 'Dragon Pearl', zh: '龙珠' },
+    description: { en: 'Divine Favor meters require 1 less point to fill.', zh: '神明恩赐条需求-1。' },
+    rarity: 'rare', trigger: 'on_combat_start', effect: { type: 'favor_threshold_reduction', value: 1 } },
+  { id: 'zeus_aegis', name: { en: "Zeus's Aegis", zh: '宙斯神盾' },
+    description: { en: 'When you Unleash, gain 15 Block.', zh: '释放终极技能时获得15点格挡。' },
+    rarity: 'boss', trigger: 'on_unleash', effect: { type: 'block_on_unleash', value: 15 } },
+  { id: 'book_of_dead', name: { en: 'Book of the Dead', zh: '亡灵书' },
+    description: { en: 'Curse cards now give +1 Favor.', zh: '诅咒牌现在产生1点恩赐。' },
+    rarity: 'rare', trigger: 'on_card_played', effect: { type: 'curse_favor' } },
+  { id: 'golden_fleece', name: { en: 'Golden Fleece', zh: '金羊毛' },
+    description: { en: 'Start each combat with 10 Block.', zh: '每场战斗开始时获得10点格挡。' },
+    rarity: 'common', trigger: 'on_combat_start', effect: { type: 'start_block', value: 10 } },
+  { id: 'phoenix_feather', name: { en: 'Phoenix Feather', zh: '凤凰羽毛' },
+    description: { en: 'When you would die, heal to 50% HP once per run.', zh: '死亡时回复至50%生命，每局一次。' },
+    rarity: 'boss', trigger: 'on_damage_taken', effect: { type: 'death_save', value: 50 } },
+  { id: 'ambrosia_vial', name: { en: 'Ambrosia Vial', zh: '神露瓶' },
+    description: { en: 'Heal 5 HP after each combat.', zh: '每场战斗后回复5点生命。' },
+    rarity: 'common', trigger: 'on_combat_start', effect: { type: 'post_combat_heal', value: 5 } },
+  { id: 'war_drum', name: { en: 'War Drum', zh: '战鼓' },
+    description: { en: 'Gain 1 Strength at combat start.', zh: '战斗开始时获得1点力量。' },
+    rarity: 'uncommon', trigger: 'on_combat_start', effect: { type: 'start_strength', value: 1 } },
+];

@@ -1,0 +1,179 @@
+<h2>Section 4: Technical Architecture / 技术架构</h2>
+<p class="subtitle">How we actually build this thing</p>
+
+<div class="mockup" style="margin-bottom:16px;">
+  <div class="mockup-header">🖥️ Platform & Stack / 平台与技术栈</div>
+  <div class="mockup-body" style="font-size:12px;">
+    <table style="width:100%; font-size:11px; color:#aaa; border-collapse:collapse;">
+      <tr style="border-bottom:1px solid #333;">
+        <th style="text-align:left;padding:6px;color:#fc3;">Layer / 层</th>
+        <th style="text-align:left;padding:6px;color:#fc3;">Choice / 选择</th>
+        <th style="text-align:left;padding:6px;color:#fc3;">Why / 原因</th>
+      </tr>
+      <tr style="border-bottom:1px solid #222;">
+        <td style="padding:6px;">Platform</td>
+        <td style="padding:6px;color:#4af;">Web Browser / 浏览器</td>
+        <td style="padding:6px;color:#888;font-size:10px;">Zero install, shareable URL, instant updates</td>
+      </tr>
+      <tr style="border-bottom:1px solid #222;">
+        <td style="padding:6px;">Language</td>
+        <td style="padding:6px;color:#4af;">TypeScript / TypeScript</td>
+        <td style="padding:6px;color:#888;font-size:10px;">Type safety for complex card/relic logic</td>
+      </tr>
+      <tr style="border-bottom:1px solid #222;">
+        <td style="padding:6px;">Rendering</td>
+        <td style="padding:6px;color:#4af;">DOM + CSS / DOM + CSS</td>
+        <td style="padding:6px;color:#888;font-size:10px;">Cards are HTML elements — perfect fit. CSS animations for effects.</td>
+      </tr>
+      <tr style="border-bottom:1px solid #222;">
+        <td style="padding:6px;">Build Tool</td>
+        <td style="padding:6px;color:#4af;">Vite / Vite</td>
+        <td style="padding:6px;color:#888;font-size:10px;">Fast dev server, TS support, simple config</td>
+      </tr>
+      <tr style="border-bottom:1px solid #222;">
+        <td style="padding:6px;">State</td>
+        <td style="padding:6px;color:#4af;">Plain objects + events / 纯对象+事件</td>
+        <td style="padding:6px;color:#888;font-size:10px;">No framework needed — game state is a tree</td>
+      </tr>
+      <tr style="border-bottom:1px solid #222;">
+        <td style="padding:6px;">Save Data</td>
+        <td style="padding:6px;color:#4af;">localStorage / localStorage</td>
+        <td style="padding:6px;color:#888;font-size:10px;">Persist run state + meta progress</td>
+      </tr>
+      <tr>
+        <td style="padding:6px;">Audio</td>
+        <td style="padding:6px;color:#4af;">Web Audio API / Web Audio API</td>
+        <td style="padding:6px;color:#888;font-size:10px;">Procedural sounds, no asset downloads</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="mockup" style="margin-bottom:16px;">
+  <div class="mockup-header">📁 Project Structure / 项目结构</div>
+  <div class="mockup-body">
+    <pre style="font-size:10px; color:#aaa; line-height:1.5; background:#0a0a0a; padding:12px; border-radius:4px;">
+src/
+├── data/                    <span style="color:#666;"># All content defined as data (no hardcoding)</span>
+│   ├── cards.ts             <span style="color:#666;"># Card definitions (~150)</span>
+│   ├── gods.ts              <span style="color:#666;"># God/favor definitions (9)</span>
+│   ├── relics.ts            <span style="color:#666;"># Relic definitions (~40)</span>
+│   ├── enemies.ts           <span style="color:#666;"># Enemy definitions (~25)</span>
+│   ├── heroes.ts            <span style="color:#666;"># Hero starting decks + stats</span>
+│   └── acts.ts              <span style="color:#666;"># Act maps, encounters, bosses</span>
+├── engine/                  <span style="color:#666;"># Game logic — no DOM, fully testable</span>
+│   ├── combat.ts            <span style="color:#666;"># Combat state machine</span>
+│   ├── deck.ts              <span style="color:#666;"># Draw, discard, shuffle, exhaust</span>
+│   ├── favor.ts             <span style="color:#666;"># Divine Favor system</span>
+│   ├── bond.ts              <span style="color:#666;"># Pantheon Bond progression</span>
+│   ├── relics.ts            <span style="color:#666;"># Relic effect resolution</span>
+│   ├── enemy-ai.ts          <span style="color:#666;"># Enemy intent + action logic</span>
+│   └── run.ts               <span style="color:#666;"># Run state: map, HP, gold, relics</span>
+├── ui/                      <span style="color:#666;"># Rendering — DOM manipulation</span>
+│   ├── combat-view.ts       <span style="color:#666;"># Battle screen</span>
+│   ├── card-view.ts         <span style="color:#666;"># Card component + animations</span>
+│   ├── map-view.ts          <span style="color:#666;"># Adventure map</span>
+│   ├── reward-view.ts       <span style="color:#666;"># Card reward + relic pickups</span>
+│   └── meta-view.ts         <span style="color:#666;"># Title screen, hero select, unlocks</span>
+├── save.ts                  <span style="color:#666;"># localStorage save/load</span>
+├── audio.ts                 <span style="color:#666;"># Web Audio procedural sounds</span>
+└── main.ts                  <span style="color:#666;"># Entry point, game loop</span>
+</pre>
+  </div>
+</div>
+
+<div class="mockup" style="margin-bottom:16px;">
+  <div class="mockup-header">🎮 Game Loop / 游戏主循环</div>
+  <div class="mockup-body" style="font-size:11px;">
+    <div style="display:flex; flex-direction:column; gap:4px; color:#aaa;">
+      <div style="display:flex; gap:8px;">
+        <span style="color:#fc3;min-width:100px;">Main Menu</span>
+        <span style="color:#666;">→</span>
+        <span>Select Hero / 选英雄</span>
+        <span style="color:#666;">→</span>
+        <span style="color:#fc3;">Map Screen</span>
+        <span style="color:#666;">→</span>
+        <span>Choose path / 选路线</span>
+      </div>
+      <div style="display:flex; gap:8px; margin-left:100px;">
+        <span style="color:#fc3;">Combat</span>
+        <span style="color:#666;">→</span>
+        <span>Win → Reward →</span>
+        <span style="color:#666;">→</span>
+        <span style="color:#fc3;">Map</span>
+        <span style="color:#666;">(repeat until Boss or death)</span>
+      </div>
+      <div style="display:flex; gap:8px; margin-left:180px;">
+        <span style="color:#f44;">Death / 死亡</span>
+        <span style="color:#666;">→</span>
+        <span>Score screen + Ambrosia earned</span>
+        <span style="color:#666;">→</span>
+        <span style="color:#fc3;">Main Menu</span>
+      </div>
+      <div style="display:flex; gap:8px; margin-left:180px;">
+        <span style="color:#4f4;">Victory / 胜利</span>
+        <span style="color:#666;">→</span>
+        <span>Credits + unlocks</span>
+        <span style="color:#666;">→</span>
+        <span style="color:#fc3;">Main Menu</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mockup" style="margin-bottom:16px;">
+  <div class="mockup-header">🧪 Data-Driven Design / 数据驱动设计</div>
+  <div class="mockup-body" style="font-size:12px;">
+    <p style="color:#aaa;">All game content is defined as <strong>data objects</strong>, not hardcoded logic. This means:</p>
+    <p style="color:#888;font-size:11px;">所有游戏内容定义为<strong>数据对象</strong>，不硬编码。这意味着：</p>
+    <ul style="color:#888;font-size:11px;padding-left:16px;">
+      <li>Adding a card = adding one object to <code style="color:#fc3;">cards.ts</code> / 加一张卡牌 = 在cards.ts中添加一个对象</li>
+      <li>AI can easily generate new cards, relics, and enemies / AI可以轻松生成新卡牌、遗物和敌人</li>
+      <li>Balance tuning is editing numbers, not code / 调整平衡只需改数字，不用改代码</li>
+      <li>Card/relic/enemy definitions are the perfect format for Claude to help generate content at scale</li>
+    </ul>
+
+    <pre style="font-size:10px; color:#aaa; background:#0a0a0a; padding:10px; border-radius:4px; margin-top:8px;">
+<span style="color:#666;">// Example card definition / 卡牌定义示例</span>
+{
+  id: "thunderbolt",
+  name: { en: "Thunderbolt", zh: "雷霆一击" },
+  type: "attack",          <span style="color:#666;">// pleases Ares / 取悦阿瑞斯</span>
+  cost: 1,                 <span style="color:#666;">// energy / 能量</span>
+  damage: 8,
+  block: 2,
+  rarity: "common",
+  hero: "zeus",            <span style="color:#666;">// hero-specific or "neutral"</span>
+  upgrade: { damage: 12, block: 3 },
+  flavor: { en: "The sky obeys.", zh: "天空俯首。" }
+}</pre>
+  </div>
+</div>
+
+<div class="mockup">
+  <div class="mockup-header">🔑 Why This Architecture? / 为什么这样设计？</div>
+  <div class="mockup-body" style="font-size:12px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div style="background:#0d0d0d; padding:10px; border-radius:4px;">
+        <div style="color:#4f4;">✅ Clean separation / 清晰分离</div>
+        <div style="color:#888;font-size:10px;">Engine (logic) never touches DOM. UI (rendering) never contains game rules. You can test the engine in Node without a browser.</div>
+        <div style="color:#666;font-size:10px;">引擎不碰DOM，UI不含游戏规则。可在Node中测试引擎。</div>
+      </div>
+      <div style="background:#0d0d0d; padding:10px; border-radius:4px;">
+        <div style="color:#4f4;">✅ AI-friendly data format / AI友好</div>
+        <div style="color:#888;font-size:10px;">Cards, relics, enemies defined as typed objects. Claude can generate batches of balanced, themed content by filling in the schema.</div>
+        <div style="color:#666;font-size:10px;">Claude可按模板批量生成平衡的主题内容。</div>
+      </div>
+      <div style="background:#0d0d0d; padding:10px; border-radius:4px;">
+        <div style="color:#4f4;">✅ No framework lock-in / 无框架依赖</div>
+        <div style="color:#888;font-size:10px;">Plain TypeScript + DOM. No React/Unity/Phaser. Fast to develop, easy to debug, zero dependency drag.</div>
+        <div style="color:#666;font-size:10px;">纯TS+DOM。快速开发、易调试、零依赖拖累。</div>
+      </div>
+      <div style="background:#0d0d0d; padding:10px; border-radius:4px;">
+        <div style="color:#4f4;">✅ Instant iteration / 即时迭代</div>
+        <div style="color:#888;font-size:10px;">Vite HMR — edit a card value, see it in-game immediately. Tweak a CSS animation while the game is running.</div>
+        <div style="color:#666;font-size:10px;">Vite热更新——改数值游戏中即时生效。</div>
+      </div>
+    </div>
+  </div>
+</div>
