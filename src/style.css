@@ -384,3 +384,57 @@ body {
 .map-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .map-svg line { stroke: #2a2a3a; stroke-width: 2; }
 .map-svg line.traversed { stroke: var(--gold); stroke-width: 2; opacity: 0.5; }
+
+/* ═══════════════════════════════════════════
+   CARD DETAIL POPUP (长按查看)
+   ═══════════════════════════════════════════ */
+.card-detail-popup {
+  position: fixed; z-index: 100; width: 270px;
+  background: linear-gradient(180deg, #1c1c35 0%, #101025 100%);
+  border: 2px solid var(--gold); border-radius: 14px;
+  padding: 0; overflow: hidden;
+  opacity: 0; transform: translateY(8px) scale(0.95);
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.7), 0 0 30px rgba(200,160,48,0.15);
+}
+.card-detail-popup.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+.cdp-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px; font-size: 10px; gap: 8px;
+}
+.cdp-header.attack { background: linear-gradient(135deg, #2a1010, #1a0808); }
+.cdp-header.skill { background: linear-gradient(135deg, #10102a, #08081a); }
+.cdp-header.power { background: linear-gradient(135deg, #102010, #081a08); }
+.cdp-header.curse { background: linear-gradient(135deg, #1a1a1a, #0a0a0a); }
+
+.cdp-type-badge { font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.cdp-type-badge.attack { color: var(--attack); }
+.cdp-type-badge.skill { color: var(--skill); }
+.cdp-type-badge.power { color: var(--power); }
+.cdp-type-badge.curse { color: var(--curse); }
+
+.cdp-cost { color: var(--gold-bright); font-weight: 700; }
+.cdp-rarity { font-weight: 600; font-size: 9px; }
+
+.cdp-name { padding: 8px 12px 4px; font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--text); }
+
+.cdp-stats { display: flex; gap: 10px; padding: 4px 12px 8px; font-size: 12px; }
+.cdp-stat { font-weight: 700; }
+.cdp-stat.damage { color: var(--red-bright); }
+.cdp-stat.block { color: var(--blue); }
+.cdp-stat.draw { color: var(--gold-bright); }
+
+.cdp-desc { padding: 6px 12px; font-size: 11px; color: var(--text-dim); line-height: 1.5; border-top: 1px solid rgba(255,255,255,0.05); }
+
+.cdp-combo { margin: 0 10px 6px; padding: 8px 10px; background: rgba(240,208,96,0.08); border: 1px solid rgba(200,160,48,0.3); border-radius: 8px; }
+.cdp-combo-label { font-size: 10px; font-weight: 700; color: var(--gold-bright); margin-bottom: 2px; }
+.cdp-combo-bonus { font-size: 12px; font-weight: 700; color: var(--gold); margin: 2px 0; }
+.cdp-combo-flavor { font-size: 9px; color: var(--text-dim); font-style: italic; }
+
+.cdp-upgrade { margin: 0 10px 6px; padding: 8px 10px; background: rgba(72,136,255,0.08); border: 1px solid rgba(72,136,255,0.3); border-radius: 8px; }
+.cdp-upgrade-label { font-size: 10px; font-weight: 700; color: var(--blue); margin-bottom: 2px; }
+.cdp-upgrade-changes { font-size: 12px; font-weight: 600; color: var(--blue); }
+
+.cdp-flavor { padding: 6px 12px 10px; font-size: 9px; color: var(--text-faint); font-style: italic; border-top: 1px solid rgba(255,255,255,0.05); }
