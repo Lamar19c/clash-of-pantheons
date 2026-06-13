@@ -72,7 +72,7 @@ export class GameController {
     if (mapScreen) {
       const btn = document.createElement('button');
       btn.className = 'btn secondary';
-      btn.textContent = '📦 View Deck / 查看牌组';
+      btn.textContent = '📦 查看牌组';
       btn.style.cssText = 'margin-top:8px;';
       btn.addEventListener('click', () => this.showDeckViewer());
       mapScreen.appendChild(btn);
@@ -136,7 +136,7 @@ export class GameController {
       this.combatState = applyIntervention(this.combatState, interventionGod);
       const godDef = ALL_GODS.find(g => g.id === interventionGod);
       if (godDef) {
-        spawnFloatNumber(window.innerWidth/2, window.innerHeight/3, `✨ ${godDef.name.en} intervenes!`, 'gold');
+        spawnFloatNumber(window.innerWidth/2, window.innerHeight/3, `✨ ${godDef.name.zh} intervenes!`, 'gold');
         spawnParticles(window.innerWidth/2, window.innerHeight/3, 15, '#f0d060');
       }
     }
@@ -276,10 +276,10 @@ export class GameController {
     }
 
     this.container.innerHTML = `<div class="overlay-screen">
-      <h2>Victory! Choose a Card / 胜利！选择卡牌</h2>
-      <p style="color:var(--text-dim);">💰 Gold: ${this.runState.gold}</p>
+      <h2>胜利！选择一张卡牌</h2>
+      <p style="color:var(--text-dim);">💰 金币: ${this.runState.gold}</p>
       <div class="reward-cards" id="reward-cards"></div>
-      <button class="btn secondary" id="btn-skip-reward">Skip / 跳过</button>
+      <button class="btn secondary" id="btn-skip-reward">跳过</button>
     </div>`;
 
     const rewardDiv = this.container.querySelector('#reward-cards')!;
@@ -306,9 +306,9 @@ export class GameController {
     this.runState = null;
 
     this.container.innerHTML = `<div class="overlay-screen">
-      <h1 style="color:var(--red);font-family:var(--font-display);">Defeated / 败北</h1>
-      <p>Earned ${ambrosiaEarned} 💎 Ambrosia</p>
-      <button class="btn" id="btn-return">Return to Title / 返回主菜单</button></div>`;
+      <h1 style="color:var(--red);font-family:var(--font-display);">败北</h1>
+      <p>获得 ${ambrosiaEarned} 💎 神露</p>
+      <button class="btn" id="btn-return">返回主菜单</button></div>`;
     this.container.querySelector('#btn-return')!.addEventListener('click', () => this.showTitleScreen());
   }
 
@@ -328,11 +328,11 @@ export class GameController {
     this.runState = null;
 
     this.container.innerHTML = `<div class="overlay-screen">
-      <h1 style="color:var(--gold-bright);font-family:var(--font-display);font-size:40px;">Victory! / 胜利！</h1>
-      <p>Earned ${ambrosiaEarned} 💎 Ambrosia</p>
-      ${this.metaState.unlockedHeroes.includes('wukong') ? '<p style="color:var(--gold);">🐒 Sun Wukong unlocked! / 孙悟空已解锁！</p>' : ''}
-      <p>Ascension ${this.metaState.highestAscension[heroId]} unlocked</p>
-      <button class="btn" id="btn-return">Return to Title / 返回主菜单</button></div>`;
+      <h1 style="color:var(--gold-bright);font-family:var(--font-display);font-size:40px;">胜利！</h1>
+      <p>获得 ${ambrosiaEarned} 💎 神露</p>
+      ${this.metaState.unlockedHeroes.includes('wukong') ? '<p style="color:var(--gold);">🐒 孙悟空已解锁！</p>' : ''}
+      <p>进阶 ${this.metaState.highestAscension[heroId]} 已解锁</p>
+      <button class="btn" id="btn-return">返回主菜单</button></div>`;
     this.container.querySelector('#btn-return')!.addEventListener('click', () => this.showTitleScreen());
   }
 
@@ -346,10 +346,10 @@ export class GameController {
     const relicChoice = ALL_RELICS.sort(() => Math.random() - 0.5)[0];
 
     this.container.innerHTML = `<div class="overlay-screen">
-      <h2>🏪 Shop / 商店</h2><p style="color:var(--gold);">💰 Gold: ${this.runState.gold}</p>
+      <h2>🏪 商店</h2><p style="color:var(--gold);">💰 金币: ${this.runState.gold}</p>
       <div class="shop-grid" id="shop-grid"></div>
-      ${this.runState.deck.length > 10 ? '<button class="btn danger btn-sm" id="btn-remove-card">Remove a Card / 删除卡牌 (75💰)</button>' : ''}
-      <button class="btn secondary" id="btn-leave-shop">Leave Shop / 离开商店</button>
+      ${this.runState.deck.length > 10 ? '<button class="btn danger btn-sm" id="btn-remove-card">删除卡牌 (75💰)</button>' : ''}
+      <button class="btn secondary" id="btn-leave-shop">离开商店</button>
     </div>`;
 
     const grid = this.container.querySelector('#shop-grid')!;
@@ -379,8 +379,8 @@ export class GameController {
       relicDiv.className = 'shop-item';
       relicDiv.innerHTML = `
         <div style="font-size:28px;">💎</div>
-        <div style="font-size:11px;font-weight:700;">${relicChoice.name.en}</div>
-        <div style="font-size:9px;color:var(--text-dim);">${relicChoice.description.en}</div>
+        <div style="font-size:11px;font-weight:700;">${relicChoice.name.zh}</div>
+        <div style="font-size:9px;color:var(--text-dim);">${relicChoice.description.zh}</div>
         <div class="price ${canAfford ? '' : 'cant-afford'}">${price} 💰</div>`;
       if (canAfford) relicDiv.addEventListener('click', () => {
         const result = spendGold(this.runState!, price);
@@ -406,9 +406,9 @@ export class GameController {
   private showRemoveCardView(): void {
     if (!this.runState) return;
     this.container.innerHTML = `<div class="overlay-screen">
-      <h2>Remove a Card / 删除一张卡牌</h2>
+      <h2>删除一张卡牌</h2>
       <div class="deck-grid" id="remove-grid"></div>
-      <button class="btn secondary" id="btn-cancel-remove">Cancel / 取消</button>
+      <button class="btn secondary" id="btn-cancel-remove">取消</button>
     </div>`;
     const grid = this.container.querySelector('#remove-grid')!;
     this.runState.deck.forEach(card => {
@@ -428,10 +428,10 @@ export class GameController {
     if (!this.runState) return;
     const healAmt = Math.floor(this.runState.maxHp * 0.3);
     this.container.innerHTML = `<div class="overlay-screen">
-      <h2>🏕️ Rest / 休息</h2>
-      <p>❤️ HP: ${this.runState.currentHp}/${this.runState.maxHp}</p>
-      <button class="btn" id="btn-heal">Heal ${healAmt} HP / 回复${healAmt}生命</button>
-      <button class="btn secondary" id="btn-leave-rest">Leave / 离开</button>
+      <h2>🏕️ 休息</h2>
+      <p>❤️ 生命: ${this.runState.currentHp}/${this.runState.maxHp}</p>
+      <button class="btn" id="btn-heal">回复 ${healAmt} 生命${healAmt}生命</button>
+      <button class="btn secondary" id="btn-leave-rest">离开</button>
     </div>`;
     this.container.querySelector('#btn-heal')!.addEventListener('click', () => {
       if (!this.runState) return;
@@ -447,21 +447,21 @@ export class GameController {
   private handleMystery(): void {
     if (!this.runState) return;
     const outcomes = [
-      { text: 'You find an ancient altar. Nothing happens.', zh: '你发现了一座古老的祭坛，什么也没发生。', effect: () => {} },
-      { text: 'A mysterious figure gives you gold! +40💰', zh: '神秘人物给了你40金币！', effect: () => { this.runState = addGold(this.runState!, 40); } },
-      { text: 'You feel divine energy flow through you. Heal 15 HP.', zh: '感受到神圣能量贯穿全身。回复15生命。', effect: () => { this.runState = healPlayer(this.runState!, 15); spawnFloatNumber(window.innerWidth/2, window.innerHeight/2, '+15 ❤️', 'heal'); } },
-      { text: 'A cursed relic crumbles to dust. Remove a random curse from your deck.', zh: '一个诅咒遗物化为尘土。从牌组中移除一张诅咒牌。', effect: () => {
+      { text: '你发现了一座古老的祭坛，什么也没发生。', zh: '你发现了一座古老的祭坛，什么也没发生。', effect: () => {} },
+      { text: '神秘人物给了你40金币！', zh: '神秘人物给了你40金币！', effect: () => { this.runState = addGold(this.runState!, 40); } },
+      { text: 'You feel divine energy flow through you. 回复 15 HP.', zh: '感受到神圣能量贯穿全身。回复15生命。', effect: () => { this.runState = healPlayer(this.runState!, 15); spawnFloatNumber(window.innerWidth/2, window.innerHeight/2, '+15 ❤️', 'heal'); } },
+      { text: '一个诅咒遗物化为尘土。从牌组中移除一张诅咒牌。', zh: '一个诅咒遗物化为尘土。从牌组中移除一张诅咒牌。', effect: () => {
         const curses = this.runState!.deck.filter(c => getCardDef(c.definitionId)?.type === 'curse');
         if (curses.length > 0) this.runState = removeCardFromRun(this.runState!, curses[Math.floor(Math.random() * curses.length)].uuid);
       }},
-      { text: 'You stumble into an ambush! Lose 10 HP.', zh: '你遭遇伏击！失去10点生命。', effect: () => { this.runState!.currentHp = Math.max(1, this.runState!.currentHp - 10); } },
+      { text: '你遭遇伏击！失去10点生命。', zh: '你遭遇伏击！失去10点生命。', effect: () => { this.runState!.currentHp = Math.max(1, this.runState!.currentHp - 10); } },
     ];
     const outcome = outcomes[Math.floor(Math.random() * outcomes.length)];
     outcome.effect();
     saveRun(this.runState!);
     this.container.innerHTML = `<div class="overlay-screen">
-      <h2>❓ Mystery / 随机事件</h2><p>${outcome.text}</p><p style="font-size:12px;color:var(--text-dim);">${outcome.zh}</p>
-      <button class="btn" id="btn-leave-mystery">Continue / 继续</button></div>`;
+      <h2>❓ 随机事件</h2><p>${outcome.text}</p><p style="font-size:12px;color:var(--text-dim);">${outcome.zh}</p>
+      <button class="btn" id="btn-leave-mystery">继续</button></div>`;
     this.container.querySelector('#btn-leave-mystery')!.addEventListener('click', () => this.showMap());
   }
 }

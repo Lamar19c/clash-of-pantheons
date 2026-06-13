@@ -127,7 +127,7 @@ export function playCard(
   // Check combo
   if (def.combo && checkComboCondition(def.combo.condition, state, def)) {
     comboTriggered = true;
-    comboMessage = def.combo.extraDescription.en;
+    comboMessage = def.combo.extraDescription.zh;
   }
 
   if (def.damage) {

@@ -59,7 +59,7 @@ export function renderCombat(
     el.innerHTML = `
       <div class="favor-god-icon">${GOD_ICONS[godId] || '✨'}</div>
       <div class="favor-god-info">
-        <div class="favor-god-name">${godDef.name.en}</div>
+        <div class="favor-god-name">${godDef.name.zh}</div>
         <div class="favor-god-bar"><div class="favor-god-fill" style="width:${progress*100}%"></div></div>
         <div class="favor-god-count">${state.favorMeters.get(godId)??0}/${godDef.favorThreshold}</div>
       </div>`;
@@ -67,7 +67,7 @@ export function renderCombat(
     if (isReady && !isUsed) {
       const btn = document.createElement('button');
       btn.className = 'favor-unleash-btn';
-      btn.textContent = `⚡ ${godDef.ultimateName.en}`;
+      btn.textContent = `⚡ ${godDef.ultimateName.zh}`;
       btn.addEventListener('click', (e) => { e.stopPropagation(); onUnleash(godId); });
       el.appendChild(btn);
     }
@@ -77,7 +77,7 @@ export function renderCombat(
   // End Turn button
   const endBtn = document.createElement('button');
   endBtn.className = 'end-turn-btn';
-  endBtn.textContent = 'End Turn ▶';
+  endBtn.textContent = '结束回合 ▶';
   endBtn.addEventListener('click', onEndTurn);
   container.appendChild(endBtn);
 

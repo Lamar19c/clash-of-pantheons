@@ -1,16 +1,16 @@
 import type { RunState, MapNode } from '../types';
 
-const ACT_NAMES: Record<number, string> = { 1: 'Olympus / 奥林匹斯', 2: 'Yggdrasil / 世界树', 3: 'Celestial Court / 天庭' };
+const ACT_NAMES: Record<number, string> = { 1: '奥林匹斯', 2: '世界树', 3: '天庭' };
 
 export function renderMap(run: RunState, container: HTMLElement, onNodeClick: (nodeId: string) => void): void {
   const nodes = run.mapNodes;
-  if (nodes.length === 0) { container.innerHTML = '<div class="overlay-screen"><p>Generating map...</p></div>'; return; }
+  if (nodes.length === 0) { container.innerHTML = '<div class="overlay-screen"><p>正在生成地图...</p></div>'; return; }
 
   container.innerHTML = `<div class="map-screen">
-    <h2>Act ${run.currentAct}: ${ACT_NAMES[run.currentAct]}</h2>
+    <h2>第${run.currentAct}章: ${ACT_NAMES[run.currentAct]}</h2>
     <div class="map-header-stats">
       <span>❤️ ${run.currentHp}/${run.maxHp}</span><span>💰 ${run.gold}</span>
-      <span>📦 ${run.deck.length} cards</span><span>💎 ${run.relics.length} relics</span>
+      <span>📦 ${run.deck.length}张牌</span><span>💎 ${run.relics.length}个遗物</span>
     </div>
     <div class="map-container" id="map-container"><div class="map-grid" id="map-grid"></div></div>
   </div>`;
