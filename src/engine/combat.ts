@@ -45,7 +45,7 @@ export function initCombat(
 
   return {
     playerHp: heroDef.maxHp, playerMaxHp: heroDef.maxHp, playerBlock: 0,
-    energy: 3, maxEnergy: 3,
+    energy: 4, maxEnergy: 4,
     drawPile: result.drawPile, hand: result.hand, discardPile: result.discardPile, exhaustPile: [],
     enemies: enemyInstances, activeGods, favorMeters, unleashedGods: new Set(),
     playerStatuses: [], turnNumber: 1, isPlayerTurn: true,
@@ -241,7 +241,8 @@ export function executeEnemyTurn(state: CombatState): CombatState {
   newState.enemies = newState.enemies.filter(e => e.currentHp > 0);
 
   newState.turnNumber += 1;
-  newState.energy = newState.maxEnergy + newState.pendingEnergy;
+  // Accumulate: refill maxEnergy but keep leftover, cap at 10
+  newState.energy = Math.min(10, newState.energy + newState.maxEnergy + newState.pendingEnergy);
   newState.pendingEnergy = 0;
   newState.playerBlock = 0;
   newState.isPlayerTurn = true;
