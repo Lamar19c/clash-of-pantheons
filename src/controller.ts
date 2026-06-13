@@ -1,5 +1,5 @@
 import type { CombatState, RunState, GodId, MetaState, CardDefinition, CardInstance } from './types';
-import { initCombat, playCard, endPlayerTurn, executeEnemyTurn, checkCombatEnd, setDataLookups } from './engine/combat';
+import { initCombat, playCard, endPlayerTurn, executeEnemyTurn, checkCombatEnd, setDataLookups, checkDivineIntervention, applyIntervention } from './engine/combat';
 import { createRun, addCardToRun, addRelic, healPlayer, addGold, spendGold, removeCardFromRun } from './engine/run';
 import { gainFavorForCard, unleashUltimate } from './engine/favor';
 import { recordUnleash, createBondState, applyBondBonuses, type BondState } from './engine/bond';
@@ -115,7 +115,7 @@ export class GameController {
     const count = type === 'boss' ? 1 : Math.random() > 0.5 ? 2 : 1;
     const enemies = [...candidates].sort(() => Math.random() - 0.5).slice(0, count);
 
-    this.combatState = initCombat(heroDef, structuredClone(this.runState.deck), enemies, activeGods, this.runState.ascensionLevel);
+    this.combatState = initCombat(heroDef, structuredClone(this.runState.deck), enemies, activeGods, this.runState.ascensionLevel, this.runState.currentAct);
 
     const bonuses = applyBondBonuses(activeGods, this.bondState);
     for (const [godId, amt] of bonuses.extraFavor) {
@@ -130,6 +130,16 @@ export class GameController {
 
   private renderCombatView(): void {
     if (!this.combatState) return;
+    // Divine Intervention check
+    const interventionGod = checkDivineIntervention(this.combatState);
+    if (interventionGod) {
+      this.combatState = applyIntervention(this.combatState, interventionGod);
+      const godDef = ALL_GODS.find(g => g.id === interventionGod);
+      if (godDef) {
+        spawnFloatNumber(window.innerWidth/2, window.innerHeight/3, `✨ ${godDef.name.en} intervenes!`, 'gold');
+        spawnParticles(window.innerWidth/2, window.innerHeight/3, 15, '#f0d060');
+      }
+    }
     renderCombat(this.combatState, this.container,
       (uuid) => this.onCardPlay(uuid),
       () => this.onEndTurn(),
@@ -144,18 +154,37 @@ export class GameController {
     const def = getCardDef(card.definitionId);
     if (!def) return;
 
-    // Get card element position for effects
     const cardEl = this.container.querySelector(`[data-uuid="${uuid}"]`);
     const rect = cardEl?.getBoundingClientRect();
     const cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
     const cy = rect ? rect.top : window.innerHeight / 2;
 
-    // Find target enemy for damage position
     const targetEnemy = this.combatState.enemies.find(e => e.currentHp > 0);
     const enemyEl = targetEnemy ? document.getElementById(`enemy-${targetEnemy.uuid}`) : null;
     const ex = enemyEl?.getBoundingClientRect();
 
-    let state = playCard(this.combatState, uuid);
+    const result = playCard(this.combatState, uuid);
+    let state = result.state;
+
+    // Combo feedback
+    if (result.comboTriggered) {
+      spawnFloatNumber(cx, cy - 60, '💥 COMBO!', 'gold');
+      spawnParticles(cx, cy, 12, '#f0d060');
+      if (result.comboMessage) {
+        const msgEl = document.createElement('div');
+        msgEl.style.cssText = `position:fixed;top:30%;left:50%;transform:translateX(-50%);font-size:20px;color:var(--gold-bright);font-family:var(--font-display);z-index:70;pointer-events:none;animation:floatUp 2s ease-out forwards;`;
+        msgEl.textContent = result.comboMessage;
+        document.body.appendChild(msgEl);
+        setTimeout(() => msgEl.remove(), 2000);
+      }
+    }
+
+    // Boss phase message
+    if (state.bossPhasesTriggered > (this.combatState.bossPhasesTriggered ?? 0)) {
+      screenShake();
+      spawnParticles(window.innerWidth/2, window.innerHeight/2, 25, '#f44');
+      spawnFloatNumber(window.innerWidth/2, window.innerHeight/3, '⚠️ PHASE CHANGE!', 'damage');
+    }
 
     // Effects
     if (def.damage) {
@@ -166,7 +195,6 @@ export class GameController {
       playBlockSound();
       spawnFloatNumber(cx, cy - 30, `+${card.upgraded ? (def.upgrade.block??def.block) : def.block} 🛡`, 'block-gain');
     }
-
     if (def.damage || def.block) {
       spawnParticles(cx, cy, 6, def.damage ? '#e55' : '#48f');
     }
@@ -175,8 +203,8 @@ export class GameController {
     this.combatState = state;
 
     const status = checkCombatEnd(this.combatState);
-    if (status === 'victory') setTimeout(() => this.onCombatVictory(), 300);
-    else if (status === 'defeat') setTimeout(() => this.onCombatDefeat(), 300);
+    if (status === 'victory') setTimeout(() => this.onCombatVictory(), 400);
+    else if (status === 'defeat') setTimeout(() => this.onCombatDefeat(), 400);
     else this.renderCombatView();
   }
 

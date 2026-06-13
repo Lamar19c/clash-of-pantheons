@@ -8,6 +8,17 @@ export interface LocalizedString {
   zh: string;
 }
 
+export type ComboCondition = 'played_3_attacks' | 'played_skill_this_turn' | 'enemy_has_vulnerable' | 'enemy_has_weak' | 'hp_below_50' | 'last_card_was_attack' | 'last_card_was_skill' | 'no_block' | 'has_block' | 'enemy_hp_below_30';
+
+export interface ComboEffect {
+  condition: ComboCondition;
+  conditionText: LocalizedString;
+  bonusDamage?: number;
+  bonusBlock?: number;
+  bonusDraw?: number;
+  extraDescription: LocalizedString;
+}
+
 export interface CardDefinition {
   id: string;
   name: LocalizedString;
@@ -21,6 +32,7 @@ export interface CardDefinition {
   hero: HeroId | 'neutral';
   upgrade: Partial<CardDefinition>;
   flavor: LocalizedString;
+  combo?: ComboEffect;
 }
 
 export interface CardInstance {
@@ -72,7 +84,7 @@ export interface RelicEffect {
 }
 
 // ── Enemy Types ──
-export type EnemyIntentType = 'attack' | 'block' | 'buff' | 'debuff';
+export type EnemyIntentType = 'attack' | 'block' | 'buff' | 'debuff' | 'counter' | 'purge' | 'multiply';
 
 export interface EnemyIntent {
   type: EnemyIntentType;
@@ -84,6 +96,17 @@ export interface EnemyPattern {
   minTurn: number;
   weight: number;
   intent: EnemyIntent;
+  /** Reactive: only use this pattern if player condition is met */
+  reactTo?: 'player_has_block' | 'player_no_block' | 'player_has_strength' | 'enemy_low_hp' | 'player_played_attack' | 'always';
+}
+
+export interface BossPhase {
+  hpThreshold: number; // fraction of max HP (0.0-1.0), triggers when HP drops below this
+  triggerMessage: LocalizedString;
+  newName: LocalizedString;
+  newPatterns: EnemyPattern[];
+  /** One-time effect when phase triggers */
+  onTrigger?: { type: 'heal' | 'buff' | 'clear_debuffs' | 'summon'; value?: number };
 }
 
 export interface EnemyDefinition {
@@ -96,6 +119,8 @@ export interface EnemyDefinition {
   isBoss: boolean;
   isElite: boolean;
   act: 1 | 2 | 3;
+  phases?: BossPhase[]; // boss phase transitions
+  onKillEffect?: { type: 'explode' | 'buff_allies' | 'heal_allies'; value?: number };
 }
 
 export interface EnemyInstance {
@@ -106,6 +131,8 @@ export interface EnemyInstance {
   currentIntent: EnemyIntent | null;
   statuses: StatusInstance[];
   uuid: string;
+  currentPhase: number; // which phase boss is in (0 = initial)
+  phaseTriggered: boolean[]; // which phases have been triggered
 }
 
 // ── Status Effect Types ──
@@ -156,6 +183,18 @@ export interface RunState {
   seed: number;
 }
 
+// ── Act Modifier Types ──
+export type ActModifier = 'olympus_presence' | 'ragnarok_approaches' | 'celestial_judgment';
+
+// ── Divine Intervention Types ──
+export interface DivineIntervention {
+  godId: GodId;
+  name: LocalizedString;
+  message: LocalizedString;
+  effect: 'draw_3' | 'free_energy' | 'heal_15' | 'damage_boost' | 'block_all' | 'weaken_enemies' | 'random_ultimate';
+  icon: string;
+}
+
 // ── Combat State Types ──
 export interface CombatState {
   playerHp: number;
@@ -174,6 +213,13 @@ export interface CombatState {
   playerStatuses: StatusInstance[];
   turnNumber: number;
   isPlayerTurn: boolean;
+  cardsPlayedThisTurn: string[]; // card definition IDs for combo tracking
+  turnHistory: string[][]; // full history of card IDs played each turn
+  damageDealtThisTurn: number;
+  actModifier: ActModifier | null;
+  lastInterventionTurn: number; // prevent intervention spam
+  interventionThisCombat: boolean;
+  bossPhasesTriggered: number;
 }
 
 // ── Meta Types ──
