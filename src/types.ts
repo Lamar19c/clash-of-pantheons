@@ -220,9 +220,10 @@ export interface CombatState {
   turnHistory: string[][]; // full history of card IDs played each turn
   damageDealtThisTurn: number;
   actModifier: ActModifier | null;
-  lastInterventionTurn: number; // prevent intervention spam
+  lastInterventionTurn: number;
   interventionThisCombat: boolean;
   bossPhasesTriggered: number;
+  pendingEnergy: number; // energy gained for next turn
 }
 
 // ── Meta Types ──

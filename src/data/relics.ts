@@ -46,4 +46,10 @@ export const ALL_RELICS: RelicDefinition[] = [
   { id: 'scholar_scroll', name: { en: 'Scholar Scroll', zh: '学者卷轴' },
     description: { en: 'Draw 1 additional card each turn.', zh: '每回合额外抽1张牌。' },
     rarity: 'rare', trigger: 'on_turn_start', effect: { type: 'extra_draw', value: 1 } },
+  { id: 'energy_crystal', name: { en: 'Energy Crystal', zh: '能量水晶' },
+    description: { en: 'Gain +1 Energy each turn.', zh: '每回合+1能量。' },
+    rarity: 'boss', trigger: 'on_combat_start', effect: { type: 'extra_energy', value: 1 } },
+  { id: 'coffee_drip', name: { en: 'Coffee Drip', zh: '浓缩咖啡' },
+    description: { en: 'When you play 3+ cards in a turn, gain 1 Energy next turn.', zh: '一回合打出3+张牌时，下回合+1能量。' },
+    rarity: 'uncommon', trigger: 'on_turn_end', effect: { type: 'combo_energy', value: 1 } },
 ];

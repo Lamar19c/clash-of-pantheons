@@ -51,7 +51,7 @@ export function initCombat(
     playerStatuses: [], turnNumber: 1, isPlayerTurn: true,
     cardsPlayedThisTurn: [], turnHistory: [], damageDealtThisTurn: 0,
     actModifier: modifier, lastInterventionTurn: 0, interventionThisCombat: false,
-    bossPhasesTriggered: 0,
+    bossPhasesTriggered: 0, pendingEnergy: 0,
   };
 }
 
@@ -170,6 +170,21 @@ export function playCard(
     newState.drawPile = drawResult.drawPile; newState.hand = drawResult.hand; newState.discardPile = drawResult.discardPile;
   }
 
+  // Energy gain (immediate)
+  if (def.energyGain) {
+    newState.energy += (card.upgraded && def.upgrade.energyGain ? def.upgrade.energyGain : def.energyGain);
+  }
+
+  // Energy for next turn
+  if (def.nextTurnEnergy) {
+    newState.pendingEnergy += (card.upgraded && def.upgrade.nextTurnEnergy ? def.upgrade.nextTurnEnergy : def.nextTurnEnergy);
+  }
+
+  // HP loss (cost)
+  if (def.hpLoss) {
+    newState.playerHp -= (card.upgraded && def.upgrade.hpLoss ? def.upgrade.hpLoss : def.hpLoss);
+  }
+
   // Check boss phase transitions after damage
   for (let i = 0; i < newState.enemies.length; i++) {
     const enemy = newState.enemies[i];
@@ -198,6 +213,7 @@ export function playCard(
 export function endPlayerTurn(state: CombatState): CombatState {
   let newState: CombatState = {
     ...state, isPlayerTurn: false,
+    pendingEnergy: state.pendingEnergy, // carry over
   };
   const discardResult = discardHand(newState.hand, newState.discardPile);
   newState.discardPile = discardResult.discardPile;
@@ -225,7 +241,8 @@ export function executeEnemyTurn(state: CombatState): CombatState {
   newState.enemies = newState.enemies.filter(e => e.currentHp > 0);
 
   newState.turnNumber += 1;
-  newState.energy = newState.maxEnergy;
+  newState.energy = newState.maxEnergy + newState.pendingEnergy;
+  newState.pendingEnergy = 0;
   newState.playerBlock = 0;
   newState.isPlayerTurn = true;
   newState.turnHistory = [...newState.turnHistory, [...newState.cardsPlayedThisTurn]];

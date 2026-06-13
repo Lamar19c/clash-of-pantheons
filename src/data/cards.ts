@@ -78,7 +78,7 @@ export const ALL_CARDS: CardDefinition[] = [
     flavor: { en: 'Expect the unexpected.', zh: '神出鬼没。' },
   },
   {
-    id: 'shadow_strike', name: { en: 'Shadow Strike', zh: '分身一击' }, type: 'attack', cost: 1, damage: 7,
+    id: 'shadow_strike', name: { en: 'Shadow Strike', zh: '分身一击' }, type: 'attack', cost: 1, damage: 7, nextTurnEnergy: 1,
     description: { en: 'Deal 7 damage. Next turn, gain 1 Energy.', zh: '造成7点伤害。下回合获得1点能量。' },
     rarity: 'uncommon', hero: 'wukong', upgrade: { damage: 10 },
     flavor: { en: 'A strike from everywhere.', zh: '无处不在的一击。' },
@@ -122,7 +122,7 @@ export const ALL_CARDS: CardDefinition[] = [
     flavor: { en: 'Judgment from above.', zh: '来自上天的审判。' },
   },
   {
-    id: 'meditation', name: { en: 'Meditation', zh: '冥想' }, type: 'skill', cost: 1,
+    id: 'meditation', name: { en: 'Meditation', zh: '冥想' }, type: 'skill', cost: 1, block: 5, nextTurnEnergy: 1,
     description: { en: 'Gain 5 Block. Next turn, gain 1 Energy.', zh: '获得5点格挡。下回合获得1点能量。' },
     rarity: 'common', hero: 'neutral', upgrade: { block: 8 },
     flavor: { en: 'Inner peace.', zh: '内心平静。' },
@@ -323,37 +323,37 @@ export const ALL_CARDS: CardDefinition[] = [
   },
   // ═══════════════════ ENERGY CARDS ═══════════════════
   {
-    id: 'energy_surge', name: { en: 'Energy Surge', zh: '能量涌动' }, type: 'skill', cost: 0, draw: 1,
+    id: 'energy_surge', name: { en: 'Energy Surge', zh: '能量涌动' }, type: 'skill', energyGain: 1, draw: 1, cost: 0,
     description: { en: 'Gain 1 Energy. Draw 1 card. Exhaust.', zh: '获得1点能量。抽1张牌。消耗。' },
     rarity: 'uncommon', hero: 'neutral', upgrade: { draw: 2 },
     flavor: { en: 'A sudden rush of power.', zh: '力量的突然涌动。' },
   },
   {
-    id: 'divine_vigor', name: { en: 'Divine Vigor', zh: '神赐活力' }, type: 'skill', cost: 0,
+    id: 'divine_vigor', name: { en: 'Divine Vigor', zh: '神赐活力' }, type: 'skill', energyGain: 2, hpLoss: 3, cost: 0,
     description: { en: 'Gain 2 Energy. Lose 3 HP.', zh: '获得2点能量。失去3点生命。' },
-    rarity: 'uncommon', hero: 'neutral', upgrade: { cost: 0 },
+    rarity: 'uncommon', hero: 'neutral', upgrade: { energyGain: 3 },
     flavor: { en: 'Power at a price.', zh: '力量是有代价的。' },
   },
   {
-    id: 'blood_offering', name: { en: 'Blood Offering', zh: '血祭供奉' }, type: 'skill', cost: 0,
+    id: 'blood_offering', name: { en: 'Blood Offering', zh: '血祭供奉' }, type: 'skill', energyGain: 2, hpLoss: 5, draw: 2, cost: 0,
     description: { en: 'Lose 5 HP. Gain 2 Energy. Draw 2 cards. Exhaust.', zh: '失去5点生命。获得2点能量。抽2张牌。消耗。' },
-    rarity: 'rare', hero: 'neutral', upgrade: { draw: 3 },
+    rarity: 'rare', hero: 'neutral', upgrade: { draw: 3, energyGain: 3 },
     flavor: { en: 'The gods demand sacrifice.', zh: '神明要求献祭。' },
   },
   {
-    id: 'inner_focus', name: { en: 'Inner Focus', zh: '凝神' }, type: 'skill', cost: 0,
+    id: 'inner_focus', name: { en: 'Inner Focus', zh: '凝神' }, type: 'skill', nextTurnEnergy: 1, draw: 1, cost: 0,
     description: { en: 'Next turn, gain 1 Energy. Draw 1 card.', zh: '下回合获得1点能量。抽1张牌。' },
     rarity: 'common', hero: 'neutral', upgrade: { draw: 2 },
     flavor: { en: 'Focus the mind.', zh: '集中精神。' },
   },
   {
-    id: 'second_wind', name: { en: 'Second Wind', zh: '重振旗鼓' }, type: 'skill', cost: 0,
+    id: 'second_wind', name: { en: 'Second Wind', zh: '重振旗鼓' }, type: 'skill', energyGain: 1, block: 4, cost: 0,
     description: { en: 'Gain 1 Energy. Gain 4 Block.', zh: '获得1点能量。获得4点格挡。' },
     rarity: 'common', hero: 'zeus', upgrade: { block: 6 },
     flavor: { en: 'The battle is not over.', zh: '战斗尚未结束。' },
   },
   {
-    id: 'tricksters_cunning', name: { en: "Trickster's Cunning", zh: '猴王诡计' }, type: 'skill', cost: 0,
+    id: 'tricksters_cunning', name: { en: "Trickster's Cunning", zh: '猴王诡计' }, type: 'skill', energyGain: 1, cost: 0,
     description: { en: 'Gain 1 Energy. Apply 1 Vulnerable to an enemy.', zh: '获得1点能量。对敌人施加1层易伤。' },
     rarity: 'common', hero: 'wukong', upgrade: { cost: 0 },
     flavor: { en: 'Outsmart your foes.', zh: '智取敌人。' },
